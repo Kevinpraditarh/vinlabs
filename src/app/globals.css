@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Manrope Variable", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Manrope Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-surface: var(--bg-surface);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+}
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #101216;
+  --bg-surface: #1c2229;
+  --bg-elevated: #232a33;
+  --bg-glass: rgba(28, 34, 41, 0.72);
+  --fg-primary: #f2f3ee;
+  --fg-secondary: #cfd5db;
+  --fg-muted: #8c9baa;
+  --accent: #d7ff64;
+  --accent-soft: rgba(215, 255, 100, 0.12);
+  --accent-border: rgba(215, 255, 100, 0.38);
+  --accent-fg: #101216;
+  --border-subtle: rgba(242, 243, 238, 0.09);
+  --border-strong: rgba(242, 243, 238, 0.18);
+  --grid-line: rgba(242, 243, 238, 0.045);
+  --glow-lime: rgba(215, 255, 100, 0.16);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f2f3ee;
+  --bg-surface: #e6e8e0;
+  --bg-elevated: #ffffff;
+  --bg-glass: rgba(242, 243, 238, 0.82);
+  --fg-primary: #101216;
+  --fg-secondary: #2a313a;
+  --fg-muted: #52606d;
+  --accent: #4c6b00;
+  --accent-soft: rgba(215, 255, 100, 0.45);
+  --accent-border: rgba(76, 107, 0, 0.42);
+  --accent-fg: #f2f3ee;
+  --border-subtle: rgba(16, 18, 22, 0.11);
+  --border-strong: rgba(16, 18, 22, 0.24);
+  --grid-line: rgba(16, 18, 22, 0.055);
+  --glow-lime: rgba(182, 224, 52, 0.22);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Editorial technical background grid */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-tech-grid-dense {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Editorial lime badge surface that preserves contrast in both dark and light mode */
+.badge-lime {
+  background-color: #d7ff64;
+  color: #101216;
+}
+
+/* Focus states for WCAG 2.2 AA keyboard navigation */
+:focus-visible {
+  outline: 2px solid #d7ff64;
+  outline-offset: 3px;
+}
+
+[data-theme="light"] :focus-visible {
+  outline-color: #101216;
+}
+
+/* Custom selection */
+::selection {
+  background-color: #d7ff64;
+  color: #101216;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-muted);
+}
+
+/* Editorial display typography tracking */
+.font-editorial {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

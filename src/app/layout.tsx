@@ -1,0 +1,115 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
+import "./globals.css";
+import { AppProvider } from "@/context/AppContext";
+import { SiteChrome } from "@/components/layout/SiteChrome";
+import { SITE_CONFIG } from "@/data/site";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#101216" },
+    { media: "(prefers-color-scheme: light)", color: "#F2F3EE" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: {
+    default: "Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
+    template: "%s | Vinlabs Teknologi Indonesia",
+  },
+  description:
+    "Vinlabs Teknologi Indonesia (vinlabs.id) adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang membantu organisasi mengubah tantangan bisnis kompleks menjadi solusi digital yang cerdas, aman, dan terukur.",
+  keywords: [
+    "Vinlabs",
+    "Vinlabs Teknologi Indonesia",
+    "vinlabs.id",
+    "Software Engineering Indonesia",
+    "Custom Software Development",
+    "Enterprise Systems Integration",
+    "AI Business Process Automation",
+    "Digital Transformation Indonesia",
+    "Web Application Development",
+    "Cloud Solutions",
+  ],
+  authors: [{ name: SITE_CONFIG.companyName, url: SITE_CONFIG.siteUrl }],
+  creator: SITE_CONFIG.companyName,
+  publisher: SITE_CONFIG.companyName,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    alternateLocale: ["en_US"],
+    url: SITE_CONFIG.siteUrl,
+    siteName: SITE_CONFIG.companyName,
+    title: "Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
+    description:
+      "We turn complex challenges into intelligent digital solutions through engineering, innovation, and purposeful technology.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Vinlabs Teknologi Indonesia — Digital Technology & Engineering",
+    description:
+      "Engineering Possibilities. Building What’s Next. Premium software engineering, enterprise integration, and purposeful digital solutions.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.companyName,
+    alternateName: SITE_CONFIG.brandName,
+    url: SITE_CONFIG.siteUrl,
+    email: SITE_CONFIG.contactEmail,
+    description:
+      "Premium digital technology and software engineering company helping businesses transform complex challenges into intelligent digital solutions.",
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE_CONFIG.companyName,
+    url: SITE_CONFIG.siteUrl,
+    inLanguage: ["id-ID", "en-US"],
+  };
+
+  return (
+    <html lang="id" data-theme="dark" suppressHydrationWarning>
+      <body className="min-h-screen bg-bg-primary text-fg-primary antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
+        <AppProvider>
+          <SiteChrome>{children}</SiteChrome>
+        </AppProvider>
+      </body>
+    </html>
+  );
+}
