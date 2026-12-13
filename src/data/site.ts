@@ -9,34 +9,34 @@ export const SITE_CONFIG = {
   brandName: "Vinlabs",
   domain: "vinlabs.id",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://vinlabs.id",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@vinlabs.id",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
-  // Clearly marked editable placeholders — do not fabricate unverified details
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "pradita312@gmail.com",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "62895638040894",
+  // Verified corporate & location details
   placeholders: {
     officeAddress: {
-      id: "[Editable: Alamat Kantor Resmi Vinlabs Teknologi Indonesia]",
-      en: "[Editable: Official Office Address of Vinlabs Teknologi Indonesia]",
+      id: "Surabaya, Jawa Timur, Indonesia",
+      en: "Surabaya, East Java, Indonesia",
     },
     businessHours: {
-      id: "[Editable: Jam Operasional — mis. Senin–Jumat, 09.00–18.00 WIB]",
-      en: "[Editable: Business Hours — e.g., Monday–Friday, 09:00–18:00 WIB]",
+      id: "Senin–Jumat, 09.00–18.00 WIB",
+      en: "Monday–Friday, 09:00–18:00 WIB",
     },
   },
   socialLinks: [
     {
+      label: "GitHub",
+      href: "https://github.com/Kevinpraditarh",
+      editableNote: "GitHub Profile",
+    },
+    {
+      label: "Portfolio",
+      href: "https://kevinpraditarh.netlify.com",
+      editableNote: "Founder Portfolio",
+    },
+    {
       label: "LinkedIn",
       href: "https://linkedin.com",
       editableNote: "Replace with official Vinlabs LinkedIn URL",
-    },
-    {
-      label: "GitHub",
-      href: "https://github.com",
-      editableNote: "Replace with official Vinlabs GitHub URL",
-    },
-    {
-      label: "Instagram",
-      href: "https://instagram.com",
-      editableNote: "Replace with official Vinlabs Instagram URL",
     },
   ],
 };

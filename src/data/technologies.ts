@@ -29,10 +29,10 @@ export const TECHNOLOGY_ECOSYSTEM: TechCategory[] = [
       en: "Secure, modular, and maintainable server-side architectures.",
     },
     items: [
-      { name: "Node.js", role: { id: "Event-Driven Runtime", en: "Event-Driven Runtime" }, badge: "ND" },
-      { name: "Go", role: { id: "High-Concurrency Services", en: "High-Concurrency Services" }, badge: "GO" },
-      { name: "Python", role: { id: "Data & AI Services", en: "Data & AI Services" }, badge: "PY" },
-      { name: "NestJS / Express", role: { id: "Structured API Layers", en: "Structured API Layers" }, badge: "NS" },
+      { name: "Laravel / PHP", role: { id: "Enterprise Web & APIs", en: "Enterprise Web & APIs" }, badge: "LV" },
+      { name: "Golang (Go)", role: { id: "High-Concurrency Services", en: "High-Concurrency Services" }, badge: "GO" },
+      { name: "Python / Django", role: { id: "Backend & Data Services", en: "Backend & Data Services" }, badge: "PY" },
+      { name: "CodeIgniter & Odoo", role: { id: "ERP & Modular Systems", en: "ERP & Modular Systems" }, badge: "OD" },
     ],
   },
   {
@@ -44,9 +44,9 @@ export const TECHNOLOGY_ECOSYSTEM: TechCategory[] = [
       en: "Responsive iOS and Android apps with dependable synchronization.",
     },
     items: [
-      { name: "React Native", role: { id: "Cross-Platform Mobile", en: "Cross-Platform Mobile" }, badge: "RN" },
-      { name: "Flutter", role: { id: "Compiled Cross-Platform UI", en: "Compiled Cross-Platform UI" }, badge: "FL" },
-      { name: "Expo", role: { id: "Managed Mobile Tooling", en: "Managed Mobile Tooling" }, badge: "EX" },
+      { name: "Flutter / Dart", role: { id: "Cross-Platform iOS & Android", en: "Cross-Platform iOS & Android" }, badge: "FL" },
+      { name: "React Native", role: { id: "JavaScript Mobile UI", en: "JavaScript Mobile UI" }, badge: "RN" },
+      { name: "REST API Sync", role: { id: "Mobile-Backend Integration", en: "Mobile-Backend Integration" }, badge: "AP" },
     ],
   },
   {
@@ -58,10 +58,10 @@ export const TECHNOLOGY_ECOSYSTEM: TechCategory[] = [
       en: "Relational integrity, flexible document storage, and low-latency caching.",
     },
     items: [
+      { name: "MySQL", role: { id: "Relational Enterprise Store", en: "Relational Enterprise Store" }, badge: "MY" },
       { name: "PostgreSQL", role: { id: "Primary Relational Store", en: "Primary Relational Store" }, badge: "PG" },
+      { name: "Prisma ORM", role: { id: "Typed Data Access", en: "Typed Data Access" }, badge: "PR" },
       { name: "Redis", role: { id: "In-Memory Cache & Queues", en: "In-Memory Cache & Queues" }, badge: "RD" },
-      { name: "Prisma / Drizzle", role: { id: "Typed Data Access", en: "Typed Data Access" }, badge: "OR" },
-      { name: "MongoDB", role: { id: "Document Data Models", en: "Document Data Models" }, badge: "MG" },
     ],
   },
   {
@@ -73,10 +73,10 @@ export const TECHNOLOGY_ECOSYSTEM: TechCategory[] = [
       en: "Automated delivery pipelines, containerization, and observability.",
     },
     items: [
-      { name: "Docker", role: { id: "Reproducible Containers", en: "Reproducible Containers" }, badge: "DK" },
-      { name: "AWS / GCP", role: { id: "Cloud Compute & Storage", en: "Cloud Compute & Storage" }, badge: "CL" },
+      { name: "LAN / WAN / WLAN", role: { id: "Enterprise Network Design", en: "Enterprise Network Design" }, badge: "NW" },
+      { name: "Firewall, VLAN & VPN", role: { id: "Secure Remote Access", en: "Secure Remote Access" }, badge: "FW" },
+      { name: "Docker & Cloud", role: { id: "Containerized Deployment", en: "Containerized Deployment" }, badge: "DK" },
       { name: "GitHub Actions", role: { id: "Automated CI/CD", en: "Automated CI/CD" }, badge: "CI" },
-      { name: "Terraform", role: { id: "Infrastructure as Code", en: "Infrastructure as Code" }, badge: "TF" },
     ],
   },
   {

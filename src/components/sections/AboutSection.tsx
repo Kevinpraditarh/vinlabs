@@ -125,6 +125,38 @@ export function AboutSection() {
             ))}
           </div>
         </Reveal>
+        {/* Leadership & Engineering Practice */}
+        <Reveal delay={0.12} className="mt-10 border border-border-subtle bg-bg-primary p-8 sm:p-10">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-4">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
+                {t({ id: "LEADERSHIP // PRINCIPAL ENGINEER", en: "LEADERSHIP // PRINCIPAL ENGINEER" })}
+              </p>
+              <h3 className="font-editorial mt-3 text-2xl font-semibold text-fg-primary">
+                M. Kevin Pradita Ramadhan Hidayat
+              </h3>
+              <p className="mt-1 font-mono text-xs text-fg-muted">
+                {t({
+                  id: "Founder & Software Engineer · Surabaya, Jawa Timur",
+                  en: "Founder & Software Engineer · Surabaya, East Java",
+                })}
+              </p>
+            </div>
+            <div className="space-y-4 lg:col-span-8">
+              <p className="text-sm leading-relaxed text-fg-secondary sm:text-base">
+                {t({
+                  id: "Lulusan Terbaik Teknik Informatika Universitas Wijaya Kusuma Surabaya (IPK 3.65/4.00) dengan rekam jejak membangun sistem produksi lintas sektor—mulai dari Sistem Informasi Manajemen Rumah Sakit (SIM RS) terintegrasi BPJS, aplikasi mobile pasien & HRIS berbasis Flutter dan Golang, Mini ERP & pelaporan penjualan, hingga arsitektur jaringan enterprise (LAN/WAN, Firewall, VLAN, VPN).",
+                  en: "Best Graduate in Informatics Engineering from Wijaya Kusuma University, Surabaya (GPA 3.65/4.00) with hands-on production delivery across healthcare, agribusiness, EdTech, and enterprise operations—spanning BPJS-integrated Hospital Information Systems (SIM RS), Flutter & Golang mobile apps, Mini ERP platforms, and enterprise network architecture (LAN/WAN, Firewall, VLAN, VPN).",
+                })}
+              </p>
+              <div className="flex flex-wrap gap-2 font-mono text-[0.68rem] text-fg-muted">
+                <span className="border border-border-subtle px-2.5 py-1">Best Graduate Informatics (2024)</span>
+                <span className="border border-border-subtle px-2.5 py-1">Backend Engineering Certified — Ruangguru</span>
+                <span className="border border-border-subtle px-2.5 py-1">Flutter · Golang · Laravel · Odoo · Next.js</span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
