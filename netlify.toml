@@ -2,5 +2,8 @@
   command = "pnpm prisma generate && pnpm build"
   publish = ".next"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "SUPABASE_STORAGE_BUCKET,SUPABASE_URL,NEXT_PUBLIC_SITE_URL,NEXT_PUBLIC_CONTACT_EMAIL"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
