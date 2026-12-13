@@ -29,8 +29,8 @@ export function ProjectsIndexClient({ projects = [] }: { projects?: PublicProjec
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-secondary">
             {locale === "id"
-              ? "Halaman ini menampilkan struktur editorial studi kasus Vinlabs. Seluruh studi kasus saat ini ditandai secara transparan sebagai Template Sampel yang siap diganti dengan proyek klien terverifikasi sebelum publikasi komersial."
-              : "This archive presents Vinlabs' editorial case study format. Current entries are transparently marked as Sample Templates ready to be replaced with verified client engagements."}
+              ? "Eksplorasi studi kasus dan sistem produksi yang dibangun Vinlabs untuk membantu organisasi mempercepat operasional, integrasi, dan layanan digital."
+              : "Explore production case studies and software architectures engineered by Vinlabs across healthcare, enterprise operations, and digital platforms."}
           </p>
         </div>
 

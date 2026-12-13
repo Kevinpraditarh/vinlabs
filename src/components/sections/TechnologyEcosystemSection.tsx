@@ -33,8 +33,8 @@ export function TechnologyEcosystemSection() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-sm leading-relaxed text-fg-muted sm:text-base">
               {locale === "id"
-                ? "Katalog teknologi di bawah dapat disesuaikan di src/data/technologies.ts agar selalu mencerminkan stack aktual yang didukung tim Vinlabs."
-                : "This modular catalog is fully editable in src/data/technologies.ts so it always mirrors the exact stack actively supported by Vinlabs."}
+                ? "Setiap teknologi dipilih berdasarkan stabilitas produksi, keamanan, kemudahan pemeliharaan jangka panjang, dan kesesuaian dengan kebutuhan sistem Anda."
+                : "Every technology is selected for production stability, security, long-term maintainability, and fit with your operational architecture."}
             </p>
           </Reveal>
         </div>

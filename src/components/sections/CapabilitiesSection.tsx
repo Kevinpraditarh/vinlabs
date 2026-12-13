@@ -211,7 +211,7 @@ export function CapabilitiesSection({ services = SERVICES }: { services?: Servic
                 <div className="sm:col-span-7">
                   <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-fg-muted">
                     <Layers className="h-3.5 w-3.5" />
-                    <span>{activeService.code} {"//"} EDITABLE SERVICE MODULE</span>
+                    <span>{activeService.code} {"//"} SERVICE MODULE</span>
                   </div>
                   <h3 className="font-editorial mt-3 text-2xl font-semibold text-fg-primary sm:text-3xl">
                     {t(activeService.title)}

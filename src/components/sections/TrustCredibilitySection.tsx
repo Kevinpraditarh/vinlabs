@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { ShieldCheck, FileCheck2 } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import { useApp } from "@/context/AppContext";
-import { ENGINEERING_COMMITMENTS, VERIFIED_CREDIBILITY_SLOTS } from "@/data/trust";
+import { ENGINEERING_COMMITMENTS } from "@/data/trust";
 import type { PublicClientItem, PublicTestimonialItem } from "@/lib/cms";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -34,8 +34,8 @@ export function TrustCredibilitySection({
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-sm leading-relaxed text-fg-muted sm:text-base">
               {locale === "id"
-                ? "Kami tidak menampilkan logo klien, angka statistik, atau testimoni fiktif. Di bawah ini adalah standar rekayasa kami beserta struktur siap isi untuk kredensial terverifikasi Vinlabs."
-                : "We never fabricate client logos, testimonials, or unverified metrics. Below are our active engineering commitments alongside structured slots prepared for company-approved credentials."}
+                ? "Standar rekayasa, keamanan data, dan transparansi eksekusi yang kami terapkan pada setiap proyek untuk memastikan keandalan jangka panjang."
+                : "The engineering standards, data security practices, and delivery transparency we uphold on every engagement."}
             </p>
           </Reveal>
         </div>
@@ -114,43 +114,6 @@ export function TrustCredibilitySection({
           </Reveal>
         )}
 
-        {/* Clean Editable Placeholder Architecture for Verified Credibility Assets */}
-        {clients.length === 0 && testimonials.length === 0 && (
-        <Reveal delay={0.1} className="mt-10 border border-dashed border-border-strong bg-bg-surface/30 p-6 sm:p-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border-subtle pb-4">
-            <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-fg-secondary">
-              <FileCheck2 className="h-4 w-4 text-accent" />
-              <span>
-                {locale === "id"
-                  ? "STRUKTUR SIAP ISI — ASET KREDIBILITAS TERVERIFIKASI"
-                  : "VERIFIED CREDIBILITY SLOTS — READY FOR COMPANY-APPROVED ASSETS"}
-              </span>
-            </div>
-            <span className="font-mono text-[0.68rem] text-fg-muted">
-              src/data/trust.ts
-            </span>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {VERIFIED_CREDIBILITY_SLOTS.map((slot) => (
-              <div
-                key={slot.id}
-                className="border border-border-subtle bg-bg-primary/80 p-5"
-              >
-                <span className="font-mono text-[0.66rem] uppercase tracking-wider text-accent">
-                  {t(slot.status)}
-                </span>
-                <h4 className="font-editorial mt-2.5 text-base font-semibold text-fg-primary">
-                  {t(slot.category)}
-                </h4>
-                <p className="mt-2 text-xs leading-relaxed text-fg-muted">
-                  {t(slot.guidance)}
-                </p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-        )}
       </div>
     </section>
   );

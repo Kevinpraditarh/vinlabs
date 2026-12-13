@@ -69,8 +69,8 @@ export function SelectedWorkSection({ projects = [] }: { projects?: PublicProjec
           <Reveal delay={0.08} className="lg:col-span-5 lg:flex lg:flex-col lg:items-end">
             <p className="text-sm leading-relaxed text-fg-muted lg:text-right">
               {locale === "id"
-                ? "Seluruh entri di bawah ditandai transparan sebagai Template Studi Kasus Sampel siap edit sebelum proyek klien terverifikasi dipublikasikan."
-                : "Entries below are transparently marked as Editable Sample Case Study Templates—ready to be populated with verified client engagements."}
+                ? "Kumpulan proyek nyata yang telah dirancang dan dibangun untuk berbagai sektor—mulai dari layanan kesehatan, enterprise ERP, agribisnis, hingga pendidikan."
+                : "Real-world engineering engagements delivered across healthcare, enterprise ERP, agribusiness, and digital education."}
             </p>
             <Link
               href="/projects"
@@ -163,8 +163,8 @@ export function SelectedWorkSection({ projects = [] }: { projects?: PublicProjec
                       <FileCode2 className="h-3.5 w-3.5" />
                       <span>
                         {locale === "id"
-                          ? "Konten sampel siap diganti data klien asli"
-                          : "Editable template — zero fabricated client metrics"}
+                          ? "Studi kasus arsitektur & implementasi"
+                          : "Architecture & implementation case study"}
                       </span>
                     </span>
                     <Link
