@@ -57,16 +57,14 @@ export function InsightDetailClient({ article }: { article: PublicInsightItem })
           </div>
         </header>
 
-        {article.coverImageUrl && (
-          <div className="mt-8 overflow-hidden border border-border-subtle bg-bg-surface/40">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={article.coverImageUrl}
-              alt={t(article.title)}
-              className="max-h-[420px] w-full object-cover"
-            />
-          </div>
-        )}
+        <div className="mt-8 overflow-hidden border border-border-subtle bg-bg-surface/40">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={article.coverImageUrl || "/images/insights/default-insight.jpg"}
+            alt={t(article.title)}
+            className="max-h-[420px] w-full object-cover"
+          />
+        </div>
 
         {/* Sanitized Rich-Text Article Body */}
         <div

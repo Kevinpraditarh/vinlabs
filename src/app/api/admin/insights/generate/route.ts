@@ -233,7 +233,7 @@ Return STRICT JSON matching this exact schema:
       readingTimeMinutes: Number(article.readingTimeMinutes) || 5,
       seoTitle: article.seoTitle || article.titleEn,
       seoDescription: article.seoDescription || article.subtitleEn,
-      coverImageUrl,
+      coverImageUrl: coverImageUrl || "/images/insights/default-insight.jpg",
     },
     imageWarning,
   });

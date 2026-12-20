@@ -55,19 +55,17 @@ export function EngineeringJournalSection({ articles = [] }: { articles?: Public
               className="group flex flex-col justify-between bg-bg-primary p-7 transition-colors hover:bg-bg-surface/65 sm:p-8"
             >
               <div>
-                {article.coverImageUrl && (
-                  <Link
-                    href={`/insights/${article.slug}`}
-                    className="mb-5 block aspect-video overflow-hidden border border-border-subtle bg-bg-surface/40"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={article.coverImageUrl}
-                      alt={t(article.title)}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </Link>
-                )}
+                <Link
+                  href={`/insights/${article.slug}`}
+                  className="mb-5 block aspect-video overflow-hidden border border-border-subtle bg-bg-surface/40"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={article.coverImageUrl || "/images/insights/default-insight.jpg"}
+                    alt={t(article.title)}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </Link>
                 <div className="flex items-center justify-between font-mono text-xs text-fg-muted">
                   <span className="text-accent">{article.code}</span>
                   <span className="inline-flex items-center gap-1.5">
