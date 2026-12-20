@@ -2,9 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, FileCode2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, FileCode2, Lock } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import type { PublicProjectItem } from "@/lib/cms";
+import { PROJECT_LINKS_BY_SLUG } from "@/lib/project-links";
 
 export function ProjectsIndexClient({ projects = [] }: { projects?: PublicProjectItem[] }) {
   const { locale, t } = useApp();
@@ -41,6 +42,19 @@ export function ProjectsIndexClient({ projects = [] }: { projects?: PublicProjec
               className="flex flex-col justify-between border border-border-subtle bg-bg-primary p-7 transition-colors hover:border-border-strong"
             >
               <div>
+                {study.thumbnailUrl && (
+                  <Link
+                    href={`/projects/${study.slug}`}
+                    className="mb-5 block aspect-video overflow-hidden border border-border-subtle bg-bg-surface/40"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={study.thumbnailUrl}
+                      alt={t(study.title)}
+                      className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </Link>
+                )}
                 <div className="flex items-center justify-between font-mono text-xs">
                   <span className="text-accent">{study.code}</span>
                   {study.isSampleTemplate && (
@@ -74,9 +88,31 @@ export function ProjectsIndexClient({ projects = [] }: { projects?: PublicProjec
               </div>
 
               <div className="mt-8 border-t border-border-subtle pt-5">
-                <div className="mb-4 flex items-center gap-2 font-mono text-[0.66rem] text-fg-muted">
-                  <FileCode2 className="h-3.5 w-3.5" />
-                  <span>{t(study.engagementType)}</span>
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  {PROJECT_LINKS_BY_SLUG[study.slug]?.links.map((ext) => (
+                    <a
+                      key={ext.href}
+                      href={ext.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border border-border-strong bg-bg-surface/50 px-2.5 py-1 font-mono text-[0.66rem] text-fg-primary hover:border-[#D7FF64] hover:text-accent"
+                    >
+                      <span>{ext.label}</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  ))}
+                  {PROJECT_LINKS_BY_SLUG[study.slug]?.isPrivateOnly && (
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[0.66rem] text-fg-muted">
+                      <Lock className="h-3.5 w-3.5" />
+                      <span>{locale === "id" ? "Jaringan Privat" : "Private Network"}</span>
+                    </span>
+                  )}
+                  {!PROJECT_LINKS_BY_SLUG[study.slug] && (
+                    <span className="inline-flex items-center gap-2 font-mono text-[0.66rem] text-fg-muted">
+                      <FileCode2 className="h-3.5 w-3.5" />
+                      <span>{t(study.engagementType)}</span>
+                    </span>
+                  )}
                 </div>
                 <Link
                   href={`/projects/${study.slug}`}

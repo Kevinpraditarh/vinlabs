@@ -2,9 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowLeft, ArrowUpRight, CheckCircle2, Layers } from "lucide-react";
+import { AlertCircle, ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink, Layers, Lock } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import type { PublicProjectItem } from "@/lib/cms";
+import { PROJECT_LINKS_BY_SLUG } from "@/lib/project-links";
 
 export function ProjectDetailClient({ study }: { study: PublicProjectItem }) {
   const { locale, t, navigateToContactWithPrefill } = useApp();
@@ -61,9 +62,53 @@ export function ProjectDetailClient({ study }: { study: PublicProjectItem }) {
               </span>
             ))}
           </div>
+
+          {(PROJECT_LINKS_BY_SLUG[study.slug]?.links.length ||
+            PROJECT_LINKS_BY_SLUG[study.slug]?.isPrivateOnly) && (
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {PROJECT_LINKS_BY_SLUG[study.slug]?.links.map((ext) => (
+                <a
+                  key={ext.href}
+                  href={ext.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="badge-lime inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold"
+                >
+                  <span>{ext.label}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              ))}
+              {PROJECT_LINKS_BY_SLUG[study.slug]?.isPrivateOnly && (
+                <span className="inline-flex items-center gap-2 border border-border-subtle bg-bg-surface/40 px-3.5 py-2 font-mono text-xs text-fg-muted">
+                  <Lock className="h-3.5 w-3.5" />
+                  <span>
+                    {locale === "id"
+                      ? "Berjalan di Jaringan Privat / Internal (Screenshot Ditampilkan)"
+                      : "Deployed on Private Internal Network (Screenshots Shown)"}
+                  </span>
+                </span>
+              )}
+            </div>
+          )}
         </header>
 
-        {study.thumbnailUrl && (
+        {study.galleryImages && study.galleryImages.length > 1 ? (
+          <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {study.galleryImages.map((imgUrl, idx) => (
+              <div
+                key={idx}
+                className="overflow-hidden border border-border-subtle bg-bg-surface/40"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imgUrl}
+                  alt={`${t(study.title)} — Screenshot ${idx + 1}`}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        ) : study.thumbnailUrl ? (
           <div className="mt-8 overflow-hidden border border-border-subtle bg-bg-surface/40">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -72,7 +117,7 @@ export function ProjectDetailClient({ study }: { study: PublicProjectItem }) {
               className="max-h-[460px] w-full object-cover"
             />
           </div>
-        )}
+        ) : null}
 
         {/* Challenge & Solution Split */}
         <section className="mt-12 grid grid-cols-1 gap-px border border-border-subtle bg-border-subtle md:grid-cols-2">

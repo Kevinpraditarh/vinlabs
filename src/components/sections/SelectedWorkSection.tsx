@@ -2,9 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, FileCode2 } from "lucide-react";
+import { ArrowUpRight, ExternalLink, FileCode2, Lock } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import type { PublicProjectItem } from "@/lib/cms";
+import { PROJECT_LINKS_BY_SLUG } from "@/lib/project-links";
 import { Reveal } from "@/components/ui/Reveal";
 
 function CaseStudyDiagram({ accent }: { accent: "grid" | "nodes" | "layers" }) {
@@ -169,14 +170,38 @@ export function SelectedWorkSection({ projects = [] }: { projects?: PublicProjec
                   </div>
 
                   <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-5">
-                    <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] text-fg-muted">
-                      <FileCode2 className="h-3.5 w-3.5" />
-                      <span>
-                        {locale === "id"
-                          ? "Studi kasus arsitektur & implementasi"
-                          : "Architecture & implementation case study"}
-                      </span>
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {PROJECT_LINKS_BY_SLUG[study.slug]?.links.map((ext) => (
+                        <a
+                          key={ext.href}
+                          href={ext.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 border border-border-strong bg-bg-primary px-3 py-1.5 font-mono text-[0.68rem] font-medium text-fg-primary transition-colors hover:border-[#D7FF64] hover:text-accent"
+                        >
+                          <span>{ext.label}</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      ))}
+                      {PROJECT_LINKS_BY_SLUG[study.slug]?.isPrivateOnly && (
+                        <span className="inline-flex items-center gap-1.5 font-mono text-[0.68rem] text-fg-muted">
+                          <Lock className="h-3.5 w-3.5" />
+                          <span>
+                            {locale === "id" ? "Sistem Jaringan Privat" : "Private Network System"}
+                          </span>
+                        </span>
+                      )}
+                      {!PROJECT_LINKS_BY_SLUG[study.slug] && (
+                        <span className="inline-flex items-center gap-2 font-mono text-[0.68rem] text-fg-muted">
+                          <FileCode2 className="h-3.5 w-3.5" />
+                          <span>
+                            {locale === "id"
+                              ? "Studi kasus arsitektur & implementasi"
+                              : "Architecture & implementation case study"}
+                          </span>
+                        </span>
+                      )}
+                    </div>
                     <Link
                       href={`/projects/${study.slug}`}
                       className="inline-flex items-center gap-2 border border-border-strong bg-bg-surface/60 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-fg-primary transition-colors hover:border-[#D7FF64] hover:bg-bg-surface"
