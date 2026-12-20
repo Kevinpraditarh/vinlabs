@@ -113,7 +113,7 @@ export default function AdminInquiriesPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-editorial text-2xl font-semibold text-[#F2F3EE]">Contact Inquiries</h1>
-          <p className="text-xs text-[#8C9BAA]">All submissions from vinlabs.id /api/contact are stored persistently here.</p>
+          <p className="text-xs text-[#8C9BAA]">All submissions from vinslab.my.id /api/contact are stored persistently here.</p>
         </div>
         <a
           href={csvUrl}

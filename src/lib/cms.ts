@@ -99,7 +99,7 @@ export async function getPublicSiteSettings(): Promise<PublicSiteSettings> {
       "Vinlabs Teknologi Indonesia is a digital technology and software engineering company.",
     logoUrl: null,
     faviconUrl: null,
-    contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@vinlabs.id",
+    contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@VINSLAB.MY.ID",
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
     officeAddressId: "[Editable: Alamat Kantor Resmi Vinlabs Teknologi Indonesia]",
     officeAddressEn: "[Editable: Official Office Address of Vinlabs Teknologi Indonesia]",
@@ -111,7 +111,7 @@ export async function getPublicSiteSettings(): Promise<PublicSiteSettings> {
     seoTitleDefault:
       "Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
     seoDescriptionDefault:
-      "Vinlabs Teknologi Indonesia (vinlabs.id) — Digital technology & software engineering.",
+      "Vinlabs Teknologi Indonesia (vinslab.my.id) — Digital technology & software engineering.",
     ogImageUrl: null,
   };
 }

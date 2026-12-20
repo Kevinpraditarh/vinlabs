@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms & Conditions for Vinlabs Teknologi Indonesia (vinlabs.id).",
+  description: "Terms & Conditions for Vinlabs Teknologi Indonesia (vinslab.my.id).",
   alternates: { canonical: "/terms" },
 };
 
@@ -18,7 +18,7 @@ export default function TermsPage() {
           className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-fg-muted hover:text-fg-primary"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
-          <span>Back to vinlabs.id</span>
+          <span>Back to vinslab.my.id</span>
         </Link>
 
         <header className="mt-8 border-b border-border-subtle pb-8">

@@ -199,7 +199,7 @@ export function Navbar() {
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <div className="flex items-center justify-between text-xs text-fg-muted">
-              <span className="font-mono">VINLABS.ID</span>
+              <span className="font-mono">vinslab.my.id</span>
               <span>{locale === "id" ? "Bahasa Indonesia / English" : "English / Bahasa Indonesia"}</span>
             </div>
           </div>

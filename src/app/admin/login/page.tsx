@@ -71,7 +71,7 @@ export default function AdminLoginPage() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@vinlabs.id"
+              placeholder="admin@VINSLAB.MY.ID"
               className="mt-2 w-full border border-white/15 bg-[#101216] px-4 py-3 text-sm text-white placeholder:text-[#8C9BAA]/60 focus:border-[#D7FF64] focus:outline-none"
             />
           </div>

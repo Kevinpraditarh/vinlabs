@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     template: "%s | Vinlabs Teknologi Indonesia",
   },
   description:
-    "Vinlabs Teknologi Indonesia (vinlabs.id) adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang membantu organisasi mengubah tantangan bisnis kompleks menjadi solusi digital yang cerdas, aman, dan terukur.",
+    "Vinlabs Teknologi Indonesia (vinslab.my.id) adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang membantu organisasi mengubah tantangan bisnis kompleks menjadi solusi digital yang cerdas, aman, dan terukur.",
   keywords: [
     "Vinlabs",
     "Vinlabs Teknologi Indonesia",
-    "vinlabs.id",
+    "vinslab.my.id",
     "Software Engineering Indonesia",
     "Custom Software Development",
     "Enterprise Systems Integration",

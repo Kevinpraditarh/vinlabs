@@ -59,7 +59,7 @@ export function SolutionExplorerSection() {
 
     if (locale === "id") {
       return [
-        `[Konfigurasi Solution Explorer — Vinlabs.id]`,
+        `[Konfigurasi Solution Explorer — vinslab.my.id]`,
         `Industri: ${industryText}`,
         `Tantangan Utama: ${challengeText}`,
         `Target Solusi: ${solutionText}`,
@@ -68,7 +68,7 @@ export function SolutionExplorerSection() {
       ].join("\n");
     }
     return [
-      `[Solution Explorer Brief — Vinlabs.id]`,
+      `[Solution Explorer Brief — vinslab.my.id]`,
       `Industry: ${industryText}`,
       `Primary Challenge: ${challengeText}`,
       `Target Solution: ${solutionText}`,

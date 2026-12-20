@@ -14,7 +14,7 @@ export default function NotFound() {
         <p className="mt-4 text-sm leading-relaxed text-fg-muted">
           Halaman yang Anda cari tidak tersedia atau telah dipindahkan.
           <br />
-          The requested page could not be found on vinlabs.id.
+          The requested page could not be found on vinslab.my.id.
         </p>
         <Link
           href="/"

@@ -45,7 +45,7 @@ export default function OpenGraphImage() {
             />
             <span style={{ color: "#F2F3EE", fontWeight: 700 }}>VINLABS</span>
           </span>
-          <span>VINLABS.ID</span>
+          <span>vinslab.my.id</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
@@ -94,7 +94,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>Software Engineering · Enterprise Systems · AI · Cloud</span>
-          <span style={{ color: "#D7FF64" }}>vinlabs.id</span>
+          <span style={{ color: "#D7FF64" }}>vinslab.my.id</span>
         </div>
       </div>
     ),

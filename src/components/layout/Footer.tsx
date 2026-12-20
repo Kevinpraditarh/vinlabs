@@ -19,7 +19,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 border-b border-border-subtle pb-16 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
-              VINLABS TEKNOLOGI INDONESIA // VINLABS.ID
+              VINLABS TEKNOLOGI INDONESIA // vinslab.my.id
             </p>
             <h2 className="font-editorial mt-4 text-3xl font-semibold leading-[1.12] text-fg-primary sm:text-5xl">
               {t(FOOTER_COPY.closingStatement)}
@@ -133,7 +133,7 @@ export function Footer() {
         {/* Oversized Editorial Wordmark */}
         <div className="overflow-hidden border-b border-border-subtle py-8" aria-hidden="true">
           <div className="font-editorial select-none text-[clamp(3.6rem,14.5vw,13.5rem)] font-bold leading-[0.86] tracking-[-0.045em] text-fg-primary/[0.06]">
-            VINLABS.ID
+            vinslab.my.id
           </div>
         </div>
 

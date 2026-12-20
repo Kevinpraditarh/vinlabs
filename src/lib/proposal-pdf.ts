@@ -192,7 +192,7 @@ export async function generateVinlabsProposalPdf(data: ProposalData) {
   doc.line(margin, pageHeight - 76, pageWidth - margin, pageHeight - 76);
   doc.setFontSize(8.5);
   doc.setTextColor(242, 243, 238);
-  doc.text("https://vinlabs-one.vercel.app", margin, pageHeight - 52);
+  doc.text("https://vinslab.my.id", margin, pageHeight - 52);
   doc.setTextColor(140, 155, 170);
   doc.text("Surabaya, East Java, Indonesia  ·  +62 895-6380-40894", pageWidth - margin, pageHeight - 52, {
     align: "right",

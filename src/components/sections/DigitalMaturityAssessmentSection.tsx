@@ -62,8 +62,8 @@ export function DigitalMaturityAssessmentSection() {
       doc.setTextColor(140, 155, 170);
       doc.text(
         locale === "id"
-          ? "Ringkasan Asesmen Kematangan Digital (Indikatif) — vinlabs.id"
-          : "Digital Maturity Assessment Summary (Indicative) — vinlabs.id",
+          ? "Ringkasan Asesmen Kematangan Digital (Indikatif) — vinslab.my.id"
+          : "Digital Maturity Assessment Summary (Indicative) — vinslab.my.id",
         margin,
         78
       );
@@ -192,8 +192,8 @@ export function DigitalMaturityAssessmentSection() {
 
     const description =
       locale === "id"
-        ? `[Hasil Asesmen Kematangan Digital Indikatif — Vinlabs.id]\nSkor Indikatif: ${result.percent}% (${t(result.band.stageLabel)})\n\nRincian Dimensi:\n${dimSummary}`
-        : `[Indicative Digital Maturity Assessment — Vinlabs.id]\nIndicative Score: ${result.percent}% (${t(result.band.stageLabel)})\n\nDimension Breakdown:\n${dimSummary}`;
+        ? `[Hasil Asesmen Kematangan Digital Indikatif — vinslab.my.id]\nSkor Indikatif: ${result.percent}% (${t(result.band.stageLabel)})\n\nRincian Dimensi:\n${dimSummary}`
+        : `[Indicative Digital Maturity Assessment — vinslab.my.id]\nIndicative Score: ${result.percent}% (${t(result.band.stageLabel)})\n\nDimension Breakdown:\n${dimSummary}`;
 
     navigateToContactWithPrefill({
       source: "maturity-assessment",

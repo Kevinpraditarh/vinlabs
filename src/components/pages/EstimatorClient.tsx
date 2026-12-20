@@ -62,7 +62,7 @@ export function EstimatorClient() {
 
     if (locale === "id") {
       return [
-        `Halo Tim Vinlabs, saya baru saja menghitung estimasi proyek di vinlabs.id:`,
+        `Halo Tim Vinlabs, saya baru saja menghitung estimasi proyek di vinslab.my.id:`,
         ``,
         `Platform: ${t(est.platform.label)}`,
         `Skala: ${t(est.scale.label)}`,
@@ -77,7 +77,7 @@ export function EstimatorClient() {
       ].join("\n");
     }
     return [
-      `Hello Vinlabs Team, I generated a project estimate on vinlabs.id:`,
+      `Hello Vinlabs Team, I generated a project estimate on vinslab.my.id:`,
       ``,
       `Platform: ${t(est.platform.label)}`,
       `Scale: ${t(est.scale.label)}`,
@@ -392,7 +392,7 @@ export function EstimatorClient() {
       doc.setTextColor(242, 243, 238);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
-      doc.text("VINLABS TEKNOLOGI INDONESIA  ·  https://vinlabs-one.vercel.app", margin, footerY + 22);
+      doc.text("VINLABS TEKNOLOGI INDONESIA  ·  https://vinslab.my.id", margin, footerY + 22);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(215, 255, 100);

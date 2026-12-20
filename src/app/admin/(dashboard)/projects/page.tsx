@@ -196,7 +196,7 @@ export default function AdminProjectsPage() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-editorial text-2xl font-semibold text-[#F2F3EE]">Projects &amp; Case Studies</h1>
-          <p className="text-xs text-[#8C9BAA]">Manage portfolio items. Only Published projects appear on vinlabs.id.</p>
+          <p className="text-xs text-[#8C9BAA]">Manage portfolio items. Only Published projects appear on vinslab.my.id.</p>
         </div>
         <button
           type="button"

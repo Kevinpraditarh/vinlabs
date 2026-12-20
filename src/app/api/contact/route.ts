@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
     const contactToEmail = process.env.CONTACT_TO_EMAIL?.trim();
     const contactFromEmail =
-      process.env.CONTACT_FROM_EMAIL?.trim() || "Vinlabs Website <no-reply@vinlabs.id>";
+      process.env.CONTACT_FROM_EMAIL?.trim() || "Vinlabs Website <no-reply@VINSLAB.MY.ID>";
     const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
     const webhookSecret = process.env.CONTACT_WEBHOOK_SECRET?.trim();
 
@@ -150,7 +150,7 @@ export async function POST(request: NextRequest) {
 
     const structuredRecord = {
       id: savedInquiry.id,
-      source: "vinlabs.id",
+      source: "vinslab.my.id",
       submittedAt: savedInquiry.createdAt.toISOString(),
       fullName,
       company,
@@ -167,7 +167,7 @@ export async function POST(request: NextRequest) {
 
     if (hasResend && resendApiKey && contactToEmail) {
       const emailText = [
-        `New Project Inquiry — vinlabs.id`,
+        `New Project Inquiry — vinslab.my.id`,
         `====================================`,
         `Inquiry ID: ${savedInquiry.id}`,
         `Full Name: ${fullName}`,
