@@ -11,6 +11,7 @@ import {
   Quote,
   Building2,
   Inbox,
+  FileText,
   Image as ImageIcon,
   Settings,
   LogOut,
@@ -36,6 +37,7 @@ const ADMIN_NAV = [
   { href: "/admin/testimonials", label: "Testimonials", icon: Quote },
   { href: "/admin/clients", label: "Clients & Partners", icon: Building2 },
   { href: "/admin/inquiries", label: "Contact Inquiries", icon: Inbox },
+  { href: "/admin/proposals", label: "Proposal Builder", icon: FileText },
   { href: "/admin/media", label: "Media Library", icon: ImageIcon },
   { href: "/admin/settings", label: "Website Settings", icon: Settings },
 ];
