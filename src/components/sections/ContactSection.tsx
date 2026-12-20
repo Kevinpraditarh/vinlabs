@@ -6,8 +6,10 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Mail,
+  MapPin,
   MessageSquare,
   Send,
   Shield,
@@ -791,6 +793,58 @@ export function ContactSection() {
             )}
           </div>
         </div>
+
+        {/* Office Location & Interactive Google Maps */}
+        <Reveal delay={0.1} className="mt-12 border border-border-subtle bg-bg-primary/95">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="flex flex-col justify-between border-b border-border-subtle p-6 sm:p-8 lg:col-span-4 lg:border-r lg:border-b-0">
+              <div>
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-accent">
+                  <MapPin className="h-4 w-4" />
+                  <span>{locale === "id" ? "LOKASI KANTOR" : "OFFICE LOCATION"}</span>
+                </div>
+                <h3 className="font-editorial mt-3 text-xl font-semibold text-fg-primary">
+                  Vinslab Teknologi Indonesia
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-fg-secondary">
+                  {t(SITE_CONFIG.placeholders.officeAddress)}
+                </p>
+                <p className="mt-2 font-mono text-xs text-fg-muted">
+                  {t(SITE_CONFIG.placeholders.businessHours)}
+                </p>
+                <p className="mt-3 font-mono text-[0.68rem] text-fg-muted">
+                  -7.287170, 112.697300
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-border-subtle pt-4">
+                <a
+                  href={SITE_CONFIG.placeholders.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="badge-lime inline-flex w-full items-center justify-center gap-2 px-5 py-3 text-xs font-semibold transition-opacity hover:opacity-90"
+                >
+                  <span>
+                    {locale === "id" ? "Buka di Google Maps" : "Open in Google Maps"}
+                  </span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            <div className="h-[300px] w-full bg-bg-surface/40 lg:col-span-8 lg:h-[340px]">
+              <iframe
+                title="Lokasi Kantor Vinslab Teknologi Indonesia — Surabaya"
+                src={SITE_CONFIG.placeholders.mapsEmbedUrl}
+                width="100%"
+                height="100%"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0 grayscale-[20%] contrast-[1.05]"
+              />
+            </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

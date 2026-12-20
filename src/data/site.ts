@@ -14,13 +14,16 @@ export const SITE_CONFIG = {
   // Verified corporate & location details
   placeholders: {
     officeAddress: {
-      id: "Surabaya, Jawa Timur, Indonesia",
-      en: "Surabaya, East Java, Indonesia",
+      id: "Jl. Raya Putat Gede Barat 2 No. 6A, Surabaya, Jawa Timur",
+      en: "Jl. Raya Putat Gede Barat 2 No. 6A, Surabaya, East Java, Indonesia",
     },
     businessHours: {
       id: "Senin–Jumat, 09.00–18.00 WIB",
       en: "Monday–Friday, 09:00–18:00 WIB",
     },
+    mapsUrl: "https://maps.app.goo.gl/Vweqt9Y1EbvV3SGd8",
+    mapsEmbedUrl:
+      "https://maps.google.com/maps?q=-7.2871700600734375,112.69729953742764&z=16&output=embed",
   },
   socialLinks: [
     {
