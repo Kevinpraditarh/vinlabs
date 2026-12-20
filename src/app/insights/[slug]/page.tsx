@@ -4,7 +4,7 @@ import { getPublicInsightBySlug } from "@/lib/cms";
 import { InsightDetailClient } from "@/components/pages/InsightDetailClient";
 import { SITE_CONFIG } from "@/data/site";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,

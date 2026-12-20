@@ -21,7 +21,7 @@ import {
   getPublicTestimonials,
 } from "@/lib/cms";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [services, projects, insights, testimonials, clients] = await Promise.all([

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ProjectsIndexClient } from "@/components/pages/ProjectsIndexClient";
 import { getPublicProjects } from "@/lib/cms";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Selected Work & Case Studies",
