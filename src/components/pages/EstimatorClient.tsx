@@ -115,87 +115,298 @@ export function EstimatorClient() {
     try {
       const { jsPDF } = await import("jspdf");
       const doc = new jsPDF({ unit: "pt", format: "a4" });
-      const margin = 48;
-      const pageWidth = doc.internal.pageSize.getWidth();
-      const maxWidth = pageWidth - margin * 2;
-
-      doc.setFillColor(16, 18, 22);
-      doc.rect(0, 0, pageWidth, 108, "F");
-      doc.setFillColor(215, 255, 100);
-      doc.rect(margin, 32, 28, 4, "F");
-      doc.setTextColor(242, 243, 238);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(18);
-      doc.text("VINLABS TEKNOLOGI INDONESIA", margin, 58);
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(140, 155, 170);
-      doc.text(
-        locale === "id"
-          ? "Ringkasan Estimasi Biaya & Waktu Proyek (Indikatif)"
-          : "Indicative Project Cost & Timeline Estimate",
-        margin,
-        78
-      );
-      doc.text(new Date().toLocaleDateString(locale === "id" ? "id-ID" : "en-US"), pageWidth - margin, 78, {
-        align: "right",
+      const margin = 44;
+      const pageWidth = doc.internal.pageSize.getWidth(); // 595.28
+      const pageHeight = doc.internal.pageSize.getHeight(); // 841.89
+      const contentWidth = pageWidth - margin * 2;
+      const docNumber = `EST-${new Date().getFullYear()}-${String(Date.now()).slice(-4)}`;
+      const todayStr = new Date().toLocaleDateString(locale === "id" ? "id-ID" : "en-US", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
       });
 
-      let y = 145;
-      doc.setTextColor(16, 18, 22);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(22);
-      doc.text(priceDisplay, margin, y);
-      y += 22;
-      doc.setFontSize(12);
-      doc.setTextColor(82, 96, 109);
-      doc.text(`${locale === "id" ? "Perkiraan Durasi" : "Estimated Timeline"}: ${durationDisplay}`, margin, y);
-      y += 30;
+      // Soft warm paper background
+      doc.setFillColor(250, 250, 248);
+      doc.rect(0, 0, pageWidth, pageHeight, "F");
 
-      doc.setTextColor(16, 18, 22);
+      // 1. Executive Dark Header Band
+      doc.setFillColor(16, 18, 22);
+      doc.rect(0, 0, pageWidth, 118, "F");
+      // Electric Lime top accent bar
+      doc.setFillColor(215, 255, 100);
+      doc.rect(0, 0, pageWidth, 5, "F");
+
+      // Geometric V Logo Box
+      doc.setDrawColor(70, 78, 88);
+      doc.setLineWidth(1);
+      doc.rect(margin, 28, 34, 34);
+      doc.setTextColor(215, 255, 100);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(18);
+      doc.text("V", margin + 11, 51);
+
+      // Brand Name & Subtitle
+      doc.setTextColor(242, 243, 238);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("VINLABS TEKNOLOGI INDONESIA", margin + 46, 44);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.setTextColor(140, 155, 170);
+      doc.text("DIGITAL TECHNOLOGY & SOFTWARE ENGINEERING  |  SURABAYA, INDONESIA", margin + 46, 59);
+
+      // Right Metadata (Doc Ref & Date)
+      doc.setTextColor(215, 255, 100);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8.5);
+      doc.text(docNumber, pageWidth - margin, 42, { align: "right" });
+      doc.setTextColor(180, 190, 200);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text(todayStr, pageWidth - margin, 56, { align: "right" });
+
+      // Document Title Banner inside Header
+      doc.setDrawColor(40, 48, 58);
+      doc.line(margin, 76, pageWidth - margin, 76);
+      doc.setTextColor(242, 243, 238);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(11);
-      doc.text(locale === "id" ? "KONFIGURASI PROYEK" : "PROJECT CONFIGURATION", margin, y);
-      y += 18;
+      doc.text(
+        locale === "id"
+          ? "RINGKASAN ESTIMASI BIAYA & WAKTU PROYEK DIGITAL (INDIKATIF)"
+          : "INDICATIVE DIGITAL PROJECT COST & TIMELINE BRIEF",
+        margin,
+        98
+      );
 
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.text(`Platform: ${t(est.platform.label)}`, margin, y);
-      y += 16;
-      doc.text(`${locale === "id" ? "Skala" : "Scale"}: ${t(est.scale.label)}`, margin, y);
-      y += 16;
-      doc.text(`${locale === "id" ? "Kecepatan" : "Speed"}: ${t(est.speed.label)}`, margin, y);
-      y += 16;
-      doc.text(`${locale === "id" ? "Tim Rekomendasi" : "Suggested Team"}: ${t(est.platform.teamSummary)}`, margin, y);
-      y += 28;
+      // 2. Executive KPI Summary Cards (3 columns)
+      let y = 138;
+      const gap = 12;
+      const cardW = (contentWidth - gap * 2) / 3;
+      const cardH = 74;
 
+      // Card 1: Investment (Dark highlight card)
+      doc.setFillColor(28, 34, 41);
+      doc.rect(margin, y, cardW, cardH, "F");
+      doc.setFillColor(215, 255, 100);
+      doc.rect(margin, y, 4, cardH, "F");
+      doc.setTextColor(180, 190, 200);
       doc.setFont("helvetica", "bold");
-      doc.setFontSize(11);
-      doc.text(locale === "id" ? "MODUL & FITUR DIPILIH" : "SELECTED MODULES", margin, y);
-      y += 18;
+      doc.setFontSize(7.5);
+      doc.text(locale === "id" ? "ESTIMASI INVESTASI AWAL" : "STARTING INVESTMENT", margin + 14, y + 20);
+      doc.setTextColor(215, 255, 100);
+      doc.setFontSize(14);
+      doc.text(priceDisplay, margin + 14, y + 43);
+      doc.setTextColor(140, 155, 170);
       doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.text(locale === "id" ? "Standar Surabaya, Indonesia" : "Surabaya, Indonesia Baseline", margin + 14, y + 60);
+
+      // Card 2: Timeline
+      const c2x = margin + cardW + gap;
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(220, 224, 228);
+      doc.rect(c2x, y, cardW, cardH, "FD");
+      doc.setTextColor(100, 112, 124);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.5);
+      doc.text(locale === "id" ? "PERKIRAAN DURASI" : "ESTIMATED TIMELINE", c2x + 14, y + 20);
+      doc.setTextColor(16, 18, 22);
+      doc.setFontSize(14);
+      doc.text(durationDisplay, c2x + 14, y + 43);
+      doc.setTextColor(100, 112, 124);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.text(t(est.speed.label), c2x + 14, y + 60);
+
+      // Card 3: Modules & Scale
+      const c3x = c2x + cardW + gap;
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(220, 224, 228);
+      doc.rect(c3x, y, cardW, cardH, "FD");
+      doc.setTextColor(100, 112, 124);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(7.5);
+      doc.text(locale === "id" ? "CAKUPAN MODUL" : "SCOPE MODULES", c3x + 14, y + 20);
+      doc.setTextColor(16, 18, 22);
+      doc.setFontSize(14);
+      doc.text(`${est.features.length + 1} ${locale === "id" ? "Komponen" : "Components"}`, c3x + 14, y + 43);
+      doc.setTextColor(100, 112, 124);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(7.5);
+      doc.text(t(est.scale.label), c3x + 14, y + 60);
+
+      // 3. Project Configuration Table
+      y += cardH + 26;
+      doc.setTextColor(16, 18, 22);
+      doc.setFont("helvetica", "bold");
       doc.setFontSize(10);
-      if (est.features.length === 0) {
-        doc.text(locale === "id" ? "• Modul inti standar" : "• Standard core modules", margin, y);
-        y += 16;
-      } else {
-        for (const f of est.features) {
-          doc.text(`• ${t(f.label)}`, margin, y);
-          y += 16;
-        }
+      doc.text(locale === "id" ? "01 // SPESIFIKASI KONFIGURASI PROYEK" : "01 // PROJECT CONFIGURATION", margin, y);
+      y += 10;
+
+      const configRows: [string, string][] = [
+        [locale === "id" ? "Jenis Platform / Sistem" : "Platform Type", t(est.platform.label)],
+        [locale === "id" ? "Skala & Kompleksitas" : "Scale & Complexity", t(est.scale.label)],
+        [locale === "id" ? "Kecepatan Pengerjaan" : "Delivery Speed", t(est.speed.label)],
+        [locale === "id" ? "Rekomendasi Tim" : "Recommended Team", t(est.platform.teamSummary)],
+      ];
+
+      doc.setDrawColor(220, 224, 228);
+      configRows.forEach(([label, val], idx) => {
+        const rowH = 26;
+        doc.setFillColor(idx % 2 === 0 ? 255 : 244, idx % 2 === 0 ? 255 : 246, idx % 2 === 0 ? 255 : 244);
+        doc.rect(margin, y, contentWidth, rowH, "FD");
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.5);
+        doc.setTextColor(82, 96, 109);
+        doc.text(label, margin + 12, y + 16);
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(16, 18, 22);
+        doc.text(val, margin + 165, y + 16);
+        y += rowH;
+      });
+
+      // 4. Selected Modules & Features Table
+      y += 24;
+      doc.setTextColor(16, 18, 22);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.text(locale === "id" ? "02 // MODUL & FITUR YANG DIPILIH" : "02 // SELECTED MODULES & FEATURES", margin, y);
+      y += 10;
+
+      // Table Header
+      doc.setFillColor(28, 34, 41);
+      doc.rect(margin, y, contentWidth, 24, "F");
+      doc.setTextColor(242, 243, 238);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(8);
+      doc.text(locale === "id" ? "MODUL" : "MODULE", margin + 12, y + 15);
+      doc.text(locale === "id" ? "DESKRIPSI RINGKAS" : "SUMMARY", margin + 210, y + 15);
+      doc.text("STATUS", pageWidth - margin - 12, y + 15, { align: "right" });
+      y += 24;
+
+      const moduleList = [
+        {
+          name: t(est.platform.label),
+          desc: t(est.platform.description),
+        },
+        ...est.features.map((f) => ({
+          name: t(f.label),
+          desc: t(f.detail),
+        })),
+      ];
+
+      moduleList.forEach((mod, idx) => {
+        const descLines = doc.splitTextToSize(mod.desc, contentWidth - 285);
+        const rowH = Math.max(26, descLines.length * 11 + 14);
+        doc.setFillColor(idx % 2 === 0 ? 255 : 244, idx % 2 === 0 ? 255 : 246, idx % 2 === 0 ? 255 : 244);
+        doc.setDrawColor(225, 228, 232);
+        doc.rect(margin, y, contentWidth, rowH, "FD");
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(8.5);
+        doc.setTextColor(16, 18, 22);
+        doc.text(doc.splitTextToSize(mod.name, 190), margin + 12, y + 15);
+
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(82, 96, 109);
+        doc.text(descLines, margin + 210, y + 15);
+
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(7.5);
+        doc.setTextColor(58, 107, 0);
+        doc.text("INCLUDED", pageWidth - margin - 12, y + 15, { align: "right" });
+
+        y += rowH;
+      });
+
+      // 5. Delivery Roadmap (3 Phases)
+      y += 24;
+      if (y < 640) {
+        doc.setTextColor(16, 18, 22);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(10);
+        doc.text(locale === "id" ? "03 // TAHAPAN PELAKSANAAN STANDAR VINLABS" : "03 // STANDARD DELIVERY PHASES", margin, y);
+        y += 12;
+
+        const phases = [
+          {
+            num: "PHASE 01",
+            title: locale === "id" ? "Discovery & UI/UX" : "Discovery & UI/UX",
+            desc:
+              locale === "id"
+                ? "Pemetaan alur bisnis, desain database, prototipe UI/UX, & spesifikasi teknis."
+                : "Workflow mapping, database schema, UI/UX prototypes & technical blueprint.",
+          },
+          {
+            num: "PHASE 02",
+            title: locale === "id" ? "Core Engineering" : "Core Engineering",
+            desc:
+              locale === "id"
+                ? "Pengembangan modul inti, integrasi API, keamanan akses, & demo sprint berkala."
+                : "Core module build, API integration, access security & iterative sprint demos.",
+          },
+          {
+            num: "PHASE 03",
+            title: locale === "id" ? "QA, Deploy & Handover" : "QA, Deploy & Handover",
+            desc:
+              locale === "id"
+                ? "Pengujian menyeluruh, deployment produksi, pelatihan tim, & dokumentasi."
+                : "End-to-end QA, production rollout, team training & operational handover.",
+          },
+        ];
+
+        phases.forEach((ph, idx) => {
+          const px = margin + idx * (cardW + gap);
+          doc.setFillColor(255, 255, 255);
+          doc.setDrawColor(220, 224, 228);
+          doc.rect(px, y, cardW, 76, "FD");
+          doc.setFillColor(16, 18, 22);
+          doc.rect(px, y, cardW, 4, "F");
+
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(7.5);
+          doc.setTextColor(76, 107, 0);
+          doc.text(ph.num, px + 10, y + 18);
+
+          doc.setFontSize(9);
+          doc.setTextColor(16, 18, 22);
+          doc.text(ph.title, px + 10, y + 32);
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(7.5);
+          doc.setTextColor(90, 102, 114);
+          doc.text(doc.splitTextToSize(ph.desc, cardW - 20), px + 10, y + 46);
+        });
       }
 
-      doc.setDrawColor(200, 204, 208);
-      doc.line(margin, 750, pageWidth - margin, 750);
+      // 6. Corporate Footer & Transparency Disclaimer
+      const footerY = pageHeight - 86;
+      doc.setFillColor(16, 18, 22);
+      doc.rect(0, footerY, pageWidth, 86, "F");
+      doc.setFillColor(215, 255, 100);
+      doc.rect(0, footerY, pageWidth, 2, "F");
+
+      doc.setTextColor(242, 243, 238);
+      doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
-      doc.setTextColor(100, 112, 124);
+      doc.text("VINLABS TEKNOLOGI INDONESIA  ·  https://vinlabs-one.vercel.app", margin, footerY + 22);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8);
+      doc.setTextColor(215, 255, 100);
+      doc.text("WhatsApp: +62 895-6380-40894   |   Email: pradita312@gmail.com   |   Surabaya, East Java", margin, footerY + 36);
+
+      doc.setFontSize(7.3);
+      doc.setTextColor(140, 155, 170);
       const note =
         locale === "id"
-          ? "Catatan: Angka di atas merupakan estimasi indikatif awal berdasarkan konfigurasi yang dipilih dan bukan penawaran mengikat. Nilai final ditetapkan setelah sesi technical discovery."
-          : "Note: Figures above are indicative preliminary estimates based on selected scope and do not constitute a binding quote. Final pricing is confirmed after technical discovery.";
-      doc.text(doc.splitTextToSize(note, maxWidth), margin, 766);
+          ? "Catatan Transparansi: Dokumen ini merupakan estimasi indikatif awal berdasarkan konfigurasi yang dipilih dan bukan penawaran harga mengikat. Nilai final & jadwal rinci ditetapkan setelah sesi technical discovery bersama tim Vinlabs."
+          : "Transparency Notice: This document is a preliminary indicative estimate based on selected modules and does not constitute a binding quote. Final scope and pricing are confirmed following technical discovery.";
+      doc.text(doc.splitTextToSize(note, contentWidth), margin, footerY + 54);
 
-      doc.save("vinlabs-project-estimate.pdf");
+      doc.save(`vinlabs-estimate-${docNumber.toLowerCase()}.pdf`);
     } finally {
       setExportingPdf(false);
     }
