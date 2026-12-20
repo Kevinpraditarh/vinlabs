@@ -22,6 +22,8 @@ async function main() {
     where: { slug: "bersamamu-hospital-customer-app" },
     data: {
       code: "CS-02",
+      thumbnailUrl: "/images/projects/bersamamu-app.jpg",
+      galleryImages: JSON.stringify(["/images/projects/bersamamu-app.jpg"]),
       displayOrder: 2,
     },
   });
@@ -100,6 +102,8 @@ async function main() {
       code: "CS-04",
       titleId: "E-SdmMU — Aplikasi Mobile Presensi & HRIS (Play Store & App Store)",
       titleEn: "E-SdmMU — Mobile Attendance & HRIS App (Play Store & App Store)",
+      thumbnailUrl: "/images/projects/esdmmu-app.jpg",
+      galleryImages: JSON.stringify(["/images/projects/esdmmu-app.jpg"]),
       displayOrder: 4,
     },
   });
@@ -130,6 +134,8 @@ async function main() {
         "Aplikasi mobile Sistem Naskah Dinas Online (Nadine) untuk PT Perkebunan Nusantara I (BUMN) berbasis Flutter dengan fitur persetujuan digital, pelacakan surat & dokumen dinas, serta notifikasi real-time.",
       overviewEn:
         "Mobile Official Document & E-Office System (Nadine) for PT Perkebunan Nusantara I (State-Owned Enterprise / BUMN), built with Flutter featuring digital approvals, document tracking, and real-time notifications.",
+      thumbnailUrl: "/images/projects/nadine-app.jpg",
+      galleryImages: JSON.stringify(["/images/projects/nadine-app.jpg"]),
       displayOrder: 6,
     },
   });
@@ -139,6 +145,8 @@ async function main() {
     where: { slug: "stechoq-academy-lms-platform" },
     data: {
       code: "CS-07",
+      thumbnailUrl: "/images/projects/stechoq-lms.jpg",
+      galleryImages: JSON.stringify(["/images/projects/stechoq-lms.jpg"]),
       displayOrder: 7,
     },
   });
