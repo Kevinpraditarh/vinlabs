@@ -79,7 +79,7 @@ Return STRICT JSON matching this exact schema:
   "imagePrompt": "A concise 16:9 dark-editorial technical architecture diagram prompt on deep charcoal (#101216) and graphite (#1C2229) grid with off-white linework and electric lime (#D7FF64) highlights illustrating this topic visually without cluttered text"
 }`;
 
-  const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-2.5-flash";
+  const textModel = process.env.GEMINI_TEXT_MODEL?.trim() || "gemini-flash-latest";
   const textEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${textModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const textRes = await fetch(textEndpoint, {
@@ -139,30 +139,38 @@ Return STRICT JSON matching this exact schema:
 
   if (generateImage && article.imagePrompt) {
     try {
-      const imageModel = process.env.GEMINI_IMAGE_MODEL?.trim() || "gemini-2.5-flash-image";
-      const imgEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${imageModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const imageModels = [
+        process.env.GEMINI_IMAGE_MODEL?.trim() || "gemini-3.1-flash-image",
+        "gemini-3.1-flash-lite-image",
+      ];
 
-      const imgRes = await fetch(imgEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  text: `Create a crisp 16:9 widescreen educational technical illustration for an engineering article. ${article.imagePrompt}. Deep charcoal #101216 background, subtle graphite #1C2229 grid, crisp off-white linework, selective electric lime #D7FF64 highlights. Clean editorial tech studio aesthetic, no watermarks, no paragraphs of text.`,
-                },
-              ],
+      let imgRes: Response | null = null;
+      for (const imageModel of imageModels) {
+        const imgEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/${imageModel}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const attempt = await fetch(imgEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [
+              {
+                role: "user",
+                parts: [
+                  {
+                    text: `Create a crisp 16:9 widescreen educational technical illustration for an engineering article. ${article.imagePrompt}. Deep charcoal #101216 background, subtle graphite #1C2229 grid, crisp off-white linework, selective electric lime #D7FF64 highlights. Clean editorial tech studio aesthetic, no watermarks, no paragraphs of text.`,
+                  },
+                ],
+              },
+            ],
+            generationConfig: {
+              responseModalities: ["IMAGE"],
             },
-          ],
-          generationConfig: {
-            responseModalities: ["IMAGE"],
-          },
-        }),
-      });
+          }),
+        });
+        imgRes = attempt;
+        if (attempt.ok) break;
+      }
 
-      if (imgRes.ok) {
+      if (imgRes && imgRes.ok) {
         const imgJson = await imgRes.json().catch(() => null);
         const parts = imgJson?.candidates?.[0]?.content?.parts || [];
         const inlineImage = parts.find(
@@ -193,7 +201,7 @@ Return STRICT JSON matching this exact schema:
           imageWarning = "Article generated, but Gemini did not return an image payload.";
         }
       } else {
-        imageWarning = `Article generated, but image generation returned HTTP ${imgRes.status}. You can still upload or select an image manually.`;
+        imageWarning = `Article generated, but image generation returned HTTP ${imgRes?.status || "error"}. You can still upload or select an image manually.`;
       }
     } catch (err) {
       console.error("[gemini-generate] Image generation error:", err);
