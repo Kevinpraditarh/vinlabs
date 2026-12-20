@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { NAV_ITEMS } from "@/data/site";
-import { VinlabsLogo } from "@/components/ui/VinlabsLogo";
+import { VinslabLogo } from "@/components/ui/VinslabLogo";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 
 export function Navbar() {
@@ -60,10 +60,10 @@ export function Navbar() {
       <div className="mx-auto flex h-20 max-w-[1380px] items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link
           href="/"
-          aria-label="Vinlabs Teknologi Indonesia — Home"
+          aria-label="Vinslab Teknologi Indonesia — Home"
           className="focus-visible:outline-offset-4"
         >
-          <VinlabsLogo />
+          <VinslabLogo />
         </Link>
 
         {/* Desktop Nav */}

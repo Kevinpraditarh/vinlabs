@@ -30,8 +30,8 @@ export function ProjectsIndexClient({ projects = [] }: { projects?: PublicProjec
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-secondary">
             {locale === "id"
-              ? "Eksplorasi studi kasus dan sistem produksi yang dibangun Vinlabs untuk membantu organisasi mempercepat operasional, integrasi, dan layanan digital."
-              : "Explore production case studies and software architectures engineered by Vinlabs across healthcare, enterprise operations, and digital platforms."}
+              ? "Eksplorasi studi kasus dan sistem produksi yang dibangun Vinslab untuk membantu organisasi mempercepat operasional, integrasi, dan layanan digital."
+              : "Explore production case studies and software architectures engineered by Vinslab across healthcare, enterprise operations, and digital platforms."}
           </p>
         </div>
 

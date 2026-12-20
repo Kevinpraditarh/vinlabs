@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Terms & Conditions for Vinlabs Teknologi Indonesia (vinslab.my.id).",
+  description: "Terms & Conditions for Vinslab Teknologi Indonesia (vinslab.my.id).",
   alternates: { canonical: "/terms" },
 };
 

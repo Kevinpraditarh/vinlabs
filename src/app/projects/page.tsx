@@ -7,7 +7,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Selected Work & Case Studies",
   description:
-    "Explore Vinlabs Teknologi Indonesia's engineering case studies, reference architectures, and digital solution blueprints.",
+    "Explore Vinslab Teknologi Indonesia's engineering case studies, reference architectures, and digital solution blueprints.",
   alternates: { canonical: "/projects" },
 };
 

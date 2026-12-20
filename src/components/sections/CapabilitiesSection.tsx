@@ -154,7 +154,7 @@ export function CapabilitiesSection({ services = SERVICES }: { services?: Servic
           {/* Left Rail: Service Index */}
           <div
             role="tablist"
-            aria-label={locale === "id" ? "Daftar kapabilitas Vinlabs" : "Vinlabs capabilities list"}
+            aria-label={locale === "id" ? "Daftar kapabilitas Vinslab" : "Vinslab capabilities list"}
             className="divide-y divide-border-subtle border-b border-border-subtle lg:col-span-5 lg:border-r lg:border-b-0"
           >
             {list.map((service) => {

@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
       contentEnHtml: d.contentEnHtml ? sanitizeHtml(d.contentEnHtml) : null,
       coverImageUrl: d.coverImageUrl || null,
       authorName: d.authorName || auth.user.name,
-      authorRole: d.authorRole || "Vinlabs Engineering Practice",
+      authorRole: d.authorRole || "Vinslab Engineering Practice",
       tags: JSON.stringify(d.tags || []),
       readingTimeMinutes: d.readingTimeMinutes || 5,
       status,

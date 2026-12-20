@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
     const contactToEmail = process.env.CONTACT_TO_EMAIL?.trim();
     const contactFromEmail =
-      process.env.CONTACT_FROM_EMAIL?.trim() || "Vinlabs Website <no-reply@VINSLAB.MY.ID>";
+      process.env.CONTACT_FROM_EMAIL?.trim() || "Vinslab Website <no-reply@VINSLAB.MY.ID>";
     const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
     const webhookSecret = process.env.CONTACT_WEBHOOK_SECRET?.trim();
 
@@ -193,7 +193,7 @@ export async function POST(request: NextRequest) {
           from: contactFromEmail,
           to: [contactToEmail],
           reply_to: email,
-          subject: `[Vinlabs Inquiry] ${company} — ${projectCategory}`,
+          subject: `[Vinslab Inquiry] ${company} — ${projectCategory}`,
           text: emailText,
         }),
       }).catch(() => null);
@@ -212,7 +212,7 @@ export async function POST(request: NextRequest) {
         "Content-Type": "application/json",
       };
       if (webhookSecret) {
-        webhookHeaders["X-Vinlabs-Webhook-Secret"] = webhookSecret;
+        webhookHeaders["X-Vinslab-Webhook-Secret"] = webhookSecret;
       }
 
       const webhookRes = await fetch(webhookUrl, {
@@ -239,8 +239,8 @@ export async function POST(request: NextRequest) {
         deliveredVia: deliveryResults,
         message:
           body.locale === "id"
-            ? "Terima kasih. Permintaan proyek Anda telah tercatat di sistem Vinlabs Teknologi Indonesia dan akan segera ditinjau tim kami."
-            : "Thank you. Your project inquiry has been recorded in Vinlabs Teknologi Indonesia's system and will be reviewed shortly.",
+            ? "Terima kasih. Permintaan proyek Anda telah tercatat di sistem Vinslab Teknologi Indonesia dan akan segera ditinjau tim kami."
+            : "Thank you. Your project inquiry has been recorded in Vinslab Teknologi Indonesia's system and will be reviewed shortly.",
       },
       { status: 200 }
     );

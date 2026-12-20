@@ -1,11 +1,11 @@
 import React from "react";
 
-interface VinlabsLogoProps {
+interface VinslabLogoProps {
   compact?: boolean;
   className?: string;
 }
 
-export function VinlabsLogo({ compact = false, className = "" }: VinlabsLogoProps) {
+export function VinslabLogo({ compact = false, className = "" }: VinslabLogoProps) {
   return (
     <span className={`inline-flex items-center gap-3 select-none ${className}`}>
       <svg
@@ -44,7 +44,7 @@ export function VinlabsLogo({ compact = false, className = "" }: VinlabsLogoProp
       {!compact && (
         <span className="flex flex-col leading-none">
           <span className="font-editorial text-[1.05rem] font-bold tracking-[0.14em] text-fg-primary">
-            VINLABS
+            VINSLAB
           </span>
           <span className="mt-0.5 font-mono text-[0.58rem] uppercase tracking-[0.22em] text-fg-muted">
             TEKNOLOGI INDONESIA

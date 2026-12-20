@@ -12,8 +12,8 @@ export function FloatingWhatsApp() {
 
   const greeting =
     locale === "id"
-      ? "Halo Tim Vinlabs, saya ingin berdiskusi mengenai solusi digital / pengembangan sistem."
-      : "Hello Vinlabs Team, I would like to discuss a digital solution / software engineering project.";
+      ? "Halo Tim Vinslab, saya ingin berdiskusi mengenai solusi digital / pengembangan sistem."
+      : "Hello Vinslab Team, I would like to discuss a digital solution / software engineering project.";
 
   const href = `https://wa.me/${phone}?text=${encodeURIComponent(greeting)}`;
 
@@ -22,7 +22,7 @@ export function FloatingWhatsApp() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={locale === "id" ? "Hubungi Vinlabs via WhatsApp" : "Chat with Vinlabs on WhatsApp"}
+      aria-label={locale === "id" ? "Hubungi Vinslab via WhatsApp" : "Chat with Vinslab on WhatsApp"}
       className="group fixed right-5 bottom-5 z-40 inline-flex items-center gap-2.5 border border-border-strong bg-bg-primary/95 px-4 py-3 text-xs font-semibold text-fg-primary shadow-2xl backdrop-blur-md transition-all hover:border-[#D7FF64] hover:bg-bg-surface sm:right-7 sm:bottom-7"
     >
       <span className="relative flex h-2 w-2">

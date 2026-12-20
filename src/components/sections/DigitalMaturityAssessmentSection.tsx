@@ -55,7 +55,7 @@ export function DigitalMaturityAssessmentSection() {
       doc.setTextColor(242, 243, 238);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(18);
-      doc.text("VINLABS TEKNOLOGI INDONESIA", margin, 58);
+      doc.text("VINSLAB TEKNOLOGI INDONESIA", margin, 58);
 
       doc.setFont("helvetica", "normal");
       doc.setFontSize(10);
@@ -477,8 +477,8 @@ export function DigitalMaturityAssessmentSection() {
                   >
                     <span>
                       {locale === "id"
-                        ? "Diskusikan Hasil dengan Vinlabs"
-                        : "Review Results with Vinlabs"}
+                        ? "Diskusikan Hasil dengan Vinslab"
+                        : "Review Results with Vinslab"}
                     </span>
                     <ArrowUpRight className="h-4 w-4" />
                   </button>

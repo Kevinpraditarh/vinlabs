@@ -39,7 +39,7 @@ const EMPTY_FORM = {
   contentHtml: "<p>Write your engineering article here...</p>",
   contentEnHtml: "",
   coverImageUrl: "",
-  authorName: "Vinlabs Engineering Practice",
+  authorName: "Vinslab Engineering Practice",
   tagsText: "Architecture, Engineering",
   readingTimeMinutes: 5,
   status: "DRAFT" as "DRAFT" | "PUBLISHED",

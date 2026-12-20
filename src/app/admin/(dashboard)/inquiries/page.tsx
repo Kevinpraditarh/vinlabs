@@ -296,7 +296,7 @@ export default function AdminInquiriesPage() {
                 rows={3}
                 value={notesDraft}
                 onChange={(e) => setNotesDraft(e.target.value)}
-                placeholder="Add private notes for the Vinlabs team..."
+                placeholder="Add private notes for the Vinslab team..."
                 className="mt-2 w-full border border-white/15 bg-[#101216] p-3 text-sm text-white"
               />
               <div className="mt-3 flex justify-end">

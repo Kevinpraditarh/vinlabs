@@ -28,8 +28,8 @@ export function ProjectDetailClient({ study }: { study: PublicProjectItem }) {
             <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
             <span>
               {locale === "id"
-                ? "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Perbarui melalui Vinlabs Control Center."
-                : "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Manage via Vinlabs Control Center."}
+                ? "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Perbarui melalui Vinslab Control Center."
+                : "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Manage via Vinslab Control Center."}
             </span>
           </div>
         )}
@@ -211,8 +211,8 @@ export function ProjectDetailClient({ study }: { study: PublicProjectItem }) {
             </h2>
             <p className="mt-1 text-sm text-fg-muted">
               {locale === "id"
-                ? "Diskusikan kebutuhan sistem Anda secara langsung dengan tim rekayasa Vinlabs."
-                : "Discuss your requirements directly with Vinlabs solution architects."}
+                ? "Diskusikan kebutuhan sistem Anda secara langsung dengan tim rekayasa Vinslab."
+                : "Discuss your requirements directly with Vinslab solution architects."}
             </p>
           </div>
           <button

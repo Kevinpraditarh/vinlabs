@@ -2,7 +2,7 @@ import React from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
-import { VinlabsDigitalUniverseSection } from "@/components/sections/VinlabsDigitalUniverseSection";
+import { VinslabDigitalUniverseSection } from "@/components/sections/VinslabDigitalUniverseSection";
 import { SolutionExplorerSection } from "@/components/sections/SolutionExplorerSection";
 import { IndustriesSection } from "@/components/sections/IndustriesSection";
 import { SelectedWorkSection } from "@/components/sections/SelectedWorkSection";
@@ -35,7 +35,7 @@ export default async function HomePage() {
   const serviceCatalogJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Vinlabs Teknologi Indonesia Capabilities",
+    name: "Vinslab Teknologi Indonesia Capabilities",
     itemListElement: services.map((service, index) => ({
       "@type": "Service",
       position: index + 1,
@@ -58,7 +58,7 @@ export default async function HomePage() {
       <HeroSection />
       <AboutSection />
       <CapabilitiesSection services={services} />
-      <VinlabsDigitalUniverseSection />
+      <VinslabDigitalUniverseSection />
       <SolutionExplorerSection />
       <IndustriesSection />
       <SelectedWorkSection projects={projects} />

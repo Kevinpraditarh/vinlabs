@@ -107,7 +107,7 @@ export function HeroSection() {
                 </div>
                 <div className="mt-4">
                   <div className="text-sm font-semibold text-fg-primary">
-                    {locale === "id" ? "Vinlabs Digital Universe" : "Vinlabs Digital Universe"}
+                    {locale === "id" ? "Vinslab Digital Universe" : "Vinslab Digital Universe"}
                   </div>
                   <div className="mt-0.5 text-xs text-fg-muted">
                     {locale === "id" ? "Peta ekosistem teknologi" : "Explore connected domains"}

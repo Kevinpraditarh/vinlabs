@@ -5,7 +5,7 @@ import { SITE_CONFIG } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for Vinlabs Teknologi Indonesia (vinslab.my.id).",
+  description: "Privacy Policy for Vinslab Teknologi Indonesia (vinslab.my.id).",
   alternates: { canonical: "/privacy" },
 };
 

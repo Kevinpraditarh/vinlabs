@@ -223,8 +223,8 @@ export const MATURITY_BANDS: MaturityBand[] = [
     ],
     nextSteps: [
       {
-        id: "Jadwalkan sesi Discovery & Digital Roadmap bersama tim advisory Vinlabs.",
-        en: "Schedule a Discovery & Digital Roadmap session with Vinlabs engineering advisors.",
+        id: "Jadwalkan sesi Discovery & Digital Roadmap bersama tim advisory Vinslab.",
+        en: "Schedule a Discovery & Digital Roadmap session with Vinslab engineering advisors.",
       },
       {
         id: "Unduh ringkasan PDF ini untuk dibahas bersama pemangku kepentingan internal.",
@@ -261,8 +261,8 @@ export const MATURITY_BANDS: MaturityBand[] = [
     ],
     nextSteps: [
       {
-        id: "Lakukan pemetaan integrasi sistem eksisting bersama arsitek solusi Vinlabs.",
-        en: "Conduct an existing-systems integration mapping review with Vinlabs solution architects.",
+        id: "Lakukan pemetaan integrasi sistem eksisting bersama arsitek solusi Vinslab.",
+        en: "Conduct an existing-systems integration mapping review with Vinslab solution architects.",
       },
       {
         id: "Susun rencana modernisasi bertahap agar operasional harian tetap berjalan tanpa gangguan.",
@@ -299,8 +299,8 @@ export const MATURITY_BANDS: MaturityBand[] = [
     ],
     nextSteps: [
       {
-        id: "Diskusikan peluang AI & otomatisasi proses atau modernisasi produk bersama tim rekayasa Vinlabs.",
-        en: "Explore targeted AI automation or product engineering initiatives with Vinlabs.",
+        id: "Diskusikan peluang AI & otomatisasi proses atau modernisasi produk bersama tim rekayasa Vinslab.",
+        en: "Explore targeted AI automation or product engineering initiatives with Vinslab.",
       },
       {
         id: "Ekspor laporan PDF ini sebagai bahan tinjauan prioritas kuartal mendatang.",
@@ -337,8 +337,8 @@ export const MATURITY_BANDS: MaturityBand[] = [
     ],
     nextSteps: [
       {
-        id: "Jadwalkan diskusi co-engineering bersama tim senior Vinlabs untuk inisiatif strategis Anda berikutnya.",
-        en: "Schedule a co-engineering discussion with Vinlabs senior engineers for your next strategic initiative.",
+        id: "Jadwalkan diskusi co-engineering bersama tim senior Vinslab untuk inisiatif strategis Anda berikutnya.",
+        en: "Schedule a co-engineering discussion with Vinslab senior engineers for your next strategic initiative.",
       },
     ],
   },

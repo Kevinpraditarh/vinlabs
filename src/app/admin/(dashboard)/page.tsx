@@ -113,7 +113,7 @@ export default function AdminOverviewPage() {
             SYSTEM OVERVIEW
           </p>
           <h1 className="font-editorial mt-2 text-3xl font-semibold text-[#F2F3EE]">
-            Vinlabs Control Center
+            Vinslab Control Center
           </h1>
         </div>
         <div className="flex flex-wrap gap-2">

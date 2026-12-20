@@ -331,15 +331,15 @@ export function HeroEcosystemVisual() {
         className="relative z-10 h-full w-full"
         aria-label={
           locale === "id"
-            ? "Visualisasi interaktif 3D ekosistem teknologi terhubung Vinlabs"
-            : "Interactive 3D visualization of Vinlabs connected technology ecosystem"
+            ? "Visualisasi interaktif 3D ekosistem teknologi terhubung Vinslab"
+            : "Interactive 3D visualization of Vinslab connected technology ecosystem"
         }
       />
 
       {/* Top Left Telemetry Tag */}
       <div className="pointer-events-none absolute top-4 left-4 z-20 flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.18em] text-fg-muted">
         <span className="h-1.5 w-1.5 rounded-full bg-[#D7FF64]" />
-        <span>VINLABS // CORE MESH</span>
+        <span>VINSLAB // CORE MESH</span>
       </div>
 
       {/* Bottom Readout Strip */}

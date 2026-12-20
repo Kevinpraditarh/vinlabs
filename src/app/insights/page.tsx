@@ -7,7 +7,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Behind the Build — Engineering Journal",
   description:
-    "Technical architecture stories, engineering decisions, security practices, and product development notes from Vinlabs Teknologi Indonesia.",
+    "Technical architecture stories, engineering decisions, security practices, and product development notes from Vinslab Teknologi Indonesia.",
   alternates: { canonical: "/insights" },
 };
 

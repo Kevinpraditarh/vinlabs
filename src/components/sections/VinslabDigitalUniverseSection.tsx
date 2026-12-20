@@ -6,7 +6,7 @@ import { useApp } from "@/context/AppContext";
 import { UNIVERSE_NODES } from "@/data/universe";
 import { Reveal } from "@/components/ui/Reveal";
 
-export function VinlabsDigitalUniverseSection() {
+export function VinslabDigitalUniverseSection() {
   const { locale, t, navigateToContactWithPrefill } = useApp();
   const [selectedId, setSelectedId] = useState<string>("software-engineering");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -49,7 +49,7 @@ export function VinlabsDigitalUniverseSection() {
         <div className="grid grid-cols-1 gap-8 pb-12 lg:grid-cols-12 lg:items-end">
           <Reveal className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
-              {locale === "id" ? "03 // VINLABS DIGITAL UNIVERSE" : "03 // VINLABS DIGITAL UNIVERSE"}
+              {locale === "id" ? "03 // VINSLAB DIGITAL UNIVERSE" : "03 // VINSLAB DIGITAL UNIVERSE"}
             </p>
             <h2 className="font-editorial mt-3 text-3xl font-semibold leading-[1.08] text-fg-primary sm:text-5xl">
               {locale === "id"
@@ -69,7 +69,7 @@ export function VinlabsDigitalUniverseSection() {
         {/* Accessible Quick Selector Bar (ideal for keyboard & touch devices) */}
         <div
           role="tablist"
-          aria-label={locale === "id" ? "Node ekosistem Vinlabs" : "Vinlabs ecosystem nodes"}
+          aria-label={locale === "id" ? "Node ekosistem Vinslab" : "Vinslab ecosystem nodes"}
           className="mb-6 flex flex-wrap gap-2"
         >
           {UNIVERSE_NODES.map((node) => {
@@ -118,8 +118,8 @@ export function VinlabsDigitalUniverseSection() {
                 role="img"
                 aria-label={
                   locale === "id"
-                    ? "Diagram jaringan interaktif ekosistem teknologi Vinlabs"
-                    : "Interactive network graph of the Vinlabs technology ecosystem"
+                    ? "Diagram jaringan interaktif ekosistem teknologi Vinslab"
+                    : "Interactive network graph of the Vinslab technology ecosystem"
                 }
               >
                 <defs>
@@ -318,8 +318,8 @@ export function VinlabsDigitalUniverseSection() {
                     category: activeNode.label.en,
                     description:
                       locale === "id"
-                        ? `Eksplorasi domain ${activeNode.label.id} dari Vinlabs Digital Universe.`
-                        : `Exploring ${activeNode.label.en} from Vinlabs Digital Universe.`,
+                        ? `Eksplorasi domain ${activeNode.label.id} dari Vinslab Digital Universe.`
+                        : `Exploring ${activeNode.label.en} from Vinslab Digital Universe.`,
                   })
                 }
                 className="badge-lime inline-flex w-full items-center justify-center gap-2.5 px-5 py-3.5 text-sm font-semibold transition-opacity hover:opacity-90"

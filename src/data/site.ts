@@ -5,8 +5,8 @@ import type { LocalizedText } from "@/types/content";
  * Replace placeholder fields before production launch or bind to a CMS.
  */
 export const SITE_CONFIG = {
-  companyName: "Vinlabs Teknologi Indonesia",
-  brandName: "Vinlabs",
+  companyName: "Vinslab Teknologi Indonesia",
+  brandName: "Vinslab",
   domain: "vinslab.my.id",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://vinslab.my.id",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "pradita312@gmail.com",
@@ -36,7 +36,7 @@ export const SITE_CONFIG = {
     {
       label: "LinkedIn",
       href: "https://linkedin.com",
-      editableNote: "Replace with official Vinlabs LinkedIn URL",
+      editableNote: "Replace with official Vinslab LinkedIn URL",
     },
   ],
 };
@@ -88,8 +88,8 @@ export const HERO_COPY = {
 
 export const ABOUT_COPY = {
   eyebrow: {
-    id: "01 // TENTANG VINLABS",
-    en: "01 // ABOUT VINLABS",
+    id: "01 // TENTANG VINSLAB",
+    en: "01 // ABOUT VINSLAB",
   },
   headline: {
     id: "Teknologi seharusnya menyelesaikan masalah nyata, bukan sekadar menambah kerumitan.",
@@ -97,8 +97,8 @@ export const ABOUT_COPY = {
   },
   overviewParagraphs: [
     {
-      id: "Vinlabs Teknologi Indonesia adalah perusahaan teknologi dan rekayasa perangkat lunak yang membantu organisasi menerjemahkan visi, tantangan operasional, dan kebutuhan transformasi digital menjadi sistem yang andal dan terukur.",
-      en: "Vinlabs Teknologi Indonesia is a digital technology and software engineering company built to help organizations transform ideas, operational challenges, and modernization goals into reliable, purposeful systems.",
+      id: "Vinslab Teknologi Indonesia adalah perusahaan teknologi dan rekayasa perangkat lunak yang membantu organisasi menerjemahkan visi, tantangan operasional, dan kebutuhan transformasi digital menjadi sistem yang andal dan terukur.",
+      en: "Vinslab Teknologi Indonesia is a digital technology and software engineering company built to help organizations transform ideas, operational challenges, and modernization goals into reliable, purposeful systems.",
     },
     {
       id: "Kami memadukan kedisiplinan arsitektur rekayasa, kejelasan desain produk, serta pemahaman konteks bisnis—sehingga setiap perangkat lunak yang kami bangun siap berkembang seiring pertumbuhan perusahaan Anda.",
@@ -136,8 +136,8 @@ export const ABOUT_COPY = {
       en: "Purposeful Engineering over Hype.",
     },
     body: {
-      id: "Tren teknologi datang dan pergi. Di Vinlabs, pemilihan arsitektur, bahasa pemrograman, maupun otomatisasi AI selalu berangkat dari akar persoalan bisnis—bukan sekadar mengikuti jargon industri.",
-      en: "Technology trends shift rapidly. At Vinlabs, every architectural choice—from core frameworks to AI automation—starts with the underlying business problem rather than industry hype.",
+      id: "Tren teknologi datang dan pergi. Di Vinslab, pemilihan arsitektur, bahasa pemrograman, maupun otomatisasi AI selalu berangkat dari akar persoalan bisnis—bukan sekadar mengikuti jargon industri.",
+      en: "Technology trends shift rapidly. At Vinslab, every architectural choice—from core frameworks to AI automation—starts with the underlying business problem rather than industry hype.",
     },
   },
   principles: [
@@ -174,8 +174,8 @@ export const ABOUT_COPY = {
       },
     },
   ],
-  whyVinlabs: {
-    label: { id: "MENGAPA BERMITRA DENGAN VINLABS", en: "WHY PARTNER WITH VINLABS" },
+  whyVinslab: {
+    label: { id: "MENGAPA BERMITRA DENGAN VINSLAB", en: "WHY PARTNER WITH VINSLAB" },
     points: [
       {
         title: { id: "Pendekatan Engineering-First", en: "Engineering-First Mindset" },
@@ -208,8 +208,8 @@ export const FOOTER_COPY = {
     en: "Let’s engineer the digital foundations that carry your organization forward.",
   },
   companyBlurb: {
-    id: "Vinlabs Teknologi Indonesia adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang berfokus pada solusi presisi, arsitektur andal, dan inovasi yang relevan dengan kebutuhan bisnis.",
-    en: "Vinlabs Teknologi Indonesia is a digital technology and software engineering company focused on precision software, resilient architecture, and purposeful innovation.",
+    id: "Vinslab Teknologi Indonesia adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang berfokus pada solusi presisi, arsitektur andal, dan inovasi yang relevan dengan kebutuhan bisnis.",
+    en: "Vinslab Teknologi Indonesia is a digital technology and software engineering company focused on precision software, resilient architecture, and purposeful innovation.",
   },
   copyright: {
     id: "Hak cipta dilindungi.",

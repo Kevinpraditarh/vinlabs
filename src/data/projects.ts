@@ -12,8 +12,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     code: "CS-01",
     isSampleTemplate: true,
     sampleNotice: {
-      id: "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Ganti dengan proyek klien Vinlabs yang telah terverifikasi sebelum publikasi komersial.",
-      en: "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Replace with verified Vinlabs client project details before commercial publication.",
+      id: "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Ganti dengan proyek klien Vinslab yang telah terverifikasi sebelum publikasi komersial.",
+      en: "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Replace with verified Vinslab client project details before commercial publication.",
     },
     title: {
       id: "Platform Orkestrasi Operasional & Integrasi Multi-Unit",
@@ -29,7 +29,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     overview: {
       id: "Contoh struktur studi kasus untuk proyek penyatuan sistem pemesanan, gudang, dan pengiriman yang sebelumnya berjalan terpisah antar-unit operasional.",
-      en: "A structured sample case study demonstrating how Vinlabs approaches unifying disconnected order, warehouse, and dispatch operations into a single orchestrated platform.",
+      en: "A structured sample case study demonstrating how Vinslab approaches unifying disconnected order, warehouse, and dispatch operations into a single orchestrated platform.",
     },
     challenge: {
       id: "Organisasi dengan banyak titik operasional sering menghadapi duplikasi input data antara sistem ERP, pencatatan gudang, dan tim lapangan. Ketidaksinkronan status memperlambat rekonsiliasi harian serta menyulitkan manajemen melihat kondisi operasional secara utuh.",
@@ -88,8 +88,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     code: "CS-02",
     isSampleTemplate: true,
     sampleNotice: {
-      id: "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Ganti dengan proyek klien Vinlabs yang telah terverifikasi sebelum publikasi komersial.",
-      en: "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Replace with verified Vinlabs client project details before commercial publication.",
+      id: "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Ganti dengan proyek klien Vinslab yang telah terverifikasi sebelum publikasi komersial.",
+      en: "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Replace with verified Vinslab client project details before commercial publication.",
     },
     title: {
       id: "Otomatisasi Pemrosesan Dokumen & Asisten Pengetahuan Internal",
@@ -104,8 +104,8 @@ export const CASE_STUDIES: CaseStudy[] = [
       en: "Reference Architecture // AI & Process Automation",
     },
     overview: {
-      id: "Template studi kasus yang menggambarkan pendekatan Vinlabs dalam merancang otomatisasi dokumen dan pencarian pengetahuan berbasis AI yang tetap mematuhi batasan keamanan data internal.",
-      en: "A reference case study template illustrating Vinlabs' engineering approach to document extraction and internal knowledge assistants with strict governance controls.",
+      id: "Template studi kasus yang menggambarkan pendekatan Vinslab dalam merancang otomatisasi dokumen dan pencarian pengetahuan berbasis AI yang tetap mematuhi batasan keamanan data internal.",
+      en: "A reference case study template illustrating Vinslab' engineering approach to document extraction and internal knowledge assistants with strict governance controls.",
     },
     challenge: {
       id: "Tim operasional dan analis sering memproses ratusan dokumen kontrak, SOP, dan formulir semi-terstruktur secara manual. Pencarian informasi lintas arsip memakan waktu lama dan berisiko terlewatnya detail penting.",
@@ -164,8 +164,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     code: "CS-03",
     isSampleTemplate: true,
     sampleNotice: {
-      id: "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Ganti dengan proyek klien Vinlabs yang telah terverifikasi sebelum publikasi komersial.",
-      en: "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Replace with verified Vinlabs client project details before commercial publication.",
+      id: "STUDI KASUS SAMPEL — TEMPLATE DAPAT DIEDIT. Ganti dengan proyek klien Vinslab yang telah terverifikasi sebelum publikasi komersial.",
+      en: "SAMPLE CASE STUDY — EDITABLE TEMPLATE. Replace with verified Vinslab client project details before commercial publication.",
     },
     title: {
       id: "Portal Pelanggan B2B & Sistem Layanan Mandiri Multi-Tenant",
@@ -181,7 +181,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     overview: {
       id: "Template studi kasus untuk pembangunan portal B2B modern yang menyatukan katalog khusus, pelacakan pesanan, penagihan, dan dukungan pelanggan dalam satu antarmuka berkinerja tinggi.",
-      en: "A sample case study template detailing how Vinlabs architects B2B self-service portals unifying custom catalogs, order tracking, invoicing, and client communication.",
+      en: "A sample case study template detailing how Vinslab architects B2B self-service portals unifying custom catalogs, order tracking, invoicing, and client communication.",
     },
     challenge: {
       id: "Interaksi B2B yang bergantung pada email dan pesan instan membuat pelacakan status pesanan, dokumen tagihan, dan riwayat permintaan pelanggan tidak terstruktur serta membebani tim layanan.",

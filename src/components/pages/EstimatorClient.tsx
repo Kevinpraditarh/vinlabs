@@ -62,7 +62,7 @@ export function EstimatorClient() {
 
     if (locale === "id") {
       return [
-        `Halo Tim Vinlabs, saya baru saja menghitung estimasi proyek di vinslab.my.id:`,
+        `Halo Tim Vinslab, saya baru saja menghitung estimasi proyek di vinslab.my.id:`,
         ``,
         `Platform: ${t(est.platform.label)}`,
         `Skala: ${t(est.scale.label)}`,
@@ -77,7 +77,7 @@ export function EstimatorClient() {
       ].join("\n");
     }
     return [
-      `Hello Vinlabs Team, I generated a project estimate on vinslab.my.id:`,
+      `Hello Vinslab Team, I generated a project estimate on vinslab.my.id:`,
       ``,
       `Platform: ${t(est.platform.label)}`,
       `Scale: ${t(est.scale.label)}`,
@@ -150,7 +150,7 @@ export function EstimatorClient() {
       doc.setTextColor(242, 243, 238);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(16);
-      doc.text("VINLABS TEKNOLOGI INDONESIA", margin + 46, 44);
+      doc.text("VINSLAB TEKNOLOGI INDONESIA", margin + 46, 44);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8.5);
       doc.setTextColor(140, 155, 170);
@@ -328,7 +328,7 @@ export function EstimatorClient() {
         doc.setTextColor(16, 18, 22);
         doc.setFont("helvetica", "bold");
         doc.setFontSize(10);
-        doc.text(locale === "id" ? "03 // TAHAPAN PELAKSANAAN STANDAR VINLABS" : "03 // STANDARD DELIVERY PHASES", margin, y);
+        doc.text(locale === "id" ? "03 // TAHAPAN PELAKSANAAN STANDAR VINSLAB" : "03 // STANDARD DELIVERY PHASES", margin, y);
         y += 12;
 
         const phases = [
@@ -392,7 +392,7 @@ export function EstimatorClient() {
       doc.setTextColor(242, 243, 238);
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
-      doc.text("VINLABS TEKNOLOGI INDONESIA  ·  https://vinslab.my.id", margin, footerY + 22);
+      doc.text("VINSLAB TEKNOLOGI INDONESIA  ·  https://vinslab.my.id", margin, footerY + 22);
       doc.setFont("helvetica", "normal");
       doc.setFontSize(8);
       doc.setTextColor(215, 255, 100);
@@ -402,7 +402,7 @@ export function EstimatorClient() {
       doc.setTextColor(140, 155, 170);
       const note =
         locale === "id"
-          ? "Catatan Transparansi: Dokumen ini merupakan estimasi indikatif awal berdasarkan konfigurasi yang dipilih dan bukan penawaran harga mengikat. Nilai final & jadwal rinci ditetapkan setelah sesi technical discovery bersama tim Vinlabs."
+          ? "Catatan Transparansi: Dokumen ini merupakan estimasi indikatif awal berdasarkan konfigurasi yang dipilih dan bukan penawaran harga mengikat. Nilai final & jadwal rinci ditetapkan setelah sesi technical discovery bersama tim Vinslab."
           : "Transparency Notice: This document is a preliminary indicative estimate based on selected modules and does not constitute a binding quote. Final scope and pricing are confirmed following technical discovery.";
       doc.text(doc.splitTextToSize(note, contentWidth), margin, footerY + 54);
 

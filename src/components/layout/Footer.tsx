@@ -6,7 +6,7 @@ import { ArrowUpRight, Mail, MapPin, Clock } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { FOOTER_COPY, NAV_ITEMS, SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
-import { VinlabsLogo } from "@/components/ui/VinlabsLogo";
+import { VinslabLogo } from "@/components/ui/VinslabLogo";
 
 export function Footer() {
   const { locale, t } = useApp();
@@ -19,7 +19,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 border-b border-border-subtle pb-16 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
-              VINLABS TEKNOLOGI INDONESIA // vinslab.my.id
+              VINSLAB TEKNOLOGI INDONESIA // vinslab.my.id
             </p>
             <h2 className="font-editorial mt-4 text-3xl font-semibold leading-[1.12] text-fg-primary sm:text-5xl">
               {t(FOOTER_COPY.closingStatement)}
@@ -39,7 +39,7 @@ export function Footer() {
         {/* Multi-column navigation & editable corporate info */}
         <div className="grid grid-cols-1 gap-12 border-b border-border-subtle py-14 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <VinlabsLogo />
+            <VinslabLogo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-fg-muted">
               {t(FOOTER_COPY.companyBlurb)}
             </p>

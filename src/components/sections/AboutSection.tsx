@@ -75,7 +75,7 @@ export function AboutSection() {
           <div className="mb-8 flex items-center justify-between border-b border-border-subtle pb-4">
             <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
               <Terminal className="h-3.5 w-3.5" />
-              <span>{t({ id: "PRINSIP REKAYASA VINLABS", en: "VINLABS ENGINEERING PRINCIPLES" })}</span>
+              <span>{t({ id: "PRINSIP REKAYASA VINSLAB", en: "VINSLAB ENGINEERING PRINCIPLES" })}</span>
             </div>
             <span className="font-mono text-xs text-fg-muted">04 CORE STANDARDS</span>
           </div>
@@ -102,13 +102,13 @@ export function AboutSection() {
           </div>
         </div>
 
-        {/* Why Partner With Vinlabs */}
+        {/* Why Partner With Vinslab */}
         <Reveal delay={0.1} className="mt-16 border border-border-subtle bg-bg-surface/40 p-8 sm:p-10">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
-            {t(ABOUT_COPY.whyVinlabs.label)}
+            {t(ABOUT_COPY.whyVinslab.label)}
           </p>
           <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {ABOUT_COPY.whyVinlabs.points.map((point, idx) => (
+            {ABOUT_COPY.whyVinslab.points.map((point, idx) => (
               <div key={idx} className="flex items-start gap-3.5">
                 <span className="badge-lime mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center">
                   <Check className="h-3.5 w-3.5 stroke-[2.5]" />

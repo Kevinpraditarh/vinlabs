@@ -97,8 +97,8 @@ export function InsightDetailClient({ article }: { article: PublicInsightItem })
             </h2>
             <p className="mt-1 text-sm text-fg-muted">
               {locale === "id"
-                ? "Terhubung dengan tim rekayasa Vinlabs Teknologi Indonesia."
-                : "Connect with the Vinlabs Teknologi Indonesia engineering team."}
+                ? "Terhubung dengan tim rekayasa Vinslab Teknologi Indonesia."
+                : "Connect with the Vinslab Teknologi Indonesia engineering team."}
             </p>
           </div>
           <Link

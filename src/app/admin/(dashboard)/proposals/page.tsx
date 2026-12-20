@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Download, FileText, Plus, Trash2 } from "lucide-react";
 import { AdminToast } from "@/components/admin/AdminFeedback";
 import {
-  generateVinlabsProposalPdf,
+  generateVinslabProposalPdf,
   type ProposalCostItem,
   type ProposalData,
   type ProposalPhase,
@@ -29,7 +29,7 @@ function createDefaultProposal(): ProposalData {
     clientAddress: "Surabaya, Jawa Timur",
     projectTitle: "Pengembangan Sistem Informasi & Aplikasi Digital Terpadu",
     executiveSummary:
-      "Proposal ini disusun oleh Vinlabs Teknologi Indonesia untuk membantu organisasi Anda mendigitalisasi alur operasional inti, menyatukan data lintas divisi secara real-time, serta menghadirkan antarmuka modern yang cepat, aman, dan mudah dikembangkan jangka panjang.",
+      "Proposal ini disusun oleh Vinslab Teknologi Indonesia untuk membantu organisasi Anda mendigitalisasi alur operasional inti, menyatukan data lintas divisi secara real-time, serta menghadirkan antarmuka modern yang cepat, aman, dan mudah dikembangkan jangka panjang.",
     scopeItems: [
       "Analisis alur kerja operasional, desain arsitektur sistem, dan perancangan database relasional.",
       "Pengembangan antarmuka web/mobile responsif dengan sistem autentikasi & kontrol akses peran (RBAC).",
@@ -89,7 +89,7 @@ function createDefaultProposal(): ProposalData {
     warrantyNote:
       "Garansi perbaikan bug gratis selama 30 hari kalender pasca Go-Live di luar penambahan fitur baru.",
     signerName: "M. Kevin Pradita Ramadhan Hidayat",
-    signerTitle: "Founder & Principal Engineer — Vinlabs Teknologi Indonesia",
+    signerTitle: "Founder & Principal Engineer — Vinslab Teknologi Indonesia",
   };
 }
 
@@ -160,7 +160,7 @@ export default function AdminProposalsPage() {
   const handleDownload = async () => {
     setGenerating(true);
     try {
-      await generateVinlabsProposalPdf(data);
+      await generateVinslabProposalPdf(data);
       setToast({ msg: "Proposal PDF profesional berhasil diunduh!", type: "success" });
     } catch {
       setToast({ msg: "Gagal membuat Proposal PDF.", type: "error" });
@@ -176,13 +176,13 @@ export default function AdminProposalsPage() {
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[#D7FF64]">
             <FileText className="h-3.5 w-3.5" />
-            <span>VINLABS INTERNAL SALES &amp; PROPOSAL STUDIO</span>
+            <span>VINSLAB INTERNAL SALES &amp; PROPOSAL STUDIO</span>
           </p>
           <h1 className="font-editorial mt-2 text-2xl font-semibold text-[#F2F3EE] sm:text-3xl">
             Proposal Builder (3-Page Executive PDF)
           </h1>
           <p className="mt-1 text-xs text-[#8C9BAA]">
-            Susun proposal penawaran resmi Vinlabs (Cover Dark Editorial, Executive Summary, Scope, Timeline, RAB, &amp; Lembar Tanda Tangan).
+            Susun proposal penawaran resmi Vinslab (Cover Dark Editorial, Executive Summary, Scope, Timeline, RAB, &amp; Lembar Tanda Tangan).
           </p>
         </div>
 
@@ -463,7 +463,7 @@ export default function AdminProposalsPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs text-[#8C9BAA]">Nama Penandatangan (Vinlabs)</label>
+            <label className="block text-xs text-[#8C9BAA]">Nama Penandatangan (Vinslab)</label>
             <input value={data.signerName} onChange={(e) => setData({ ...data, signerName: e.target.value })} className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white" />
           </div>
           <div>

@@ -19,14 +19,14 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
-    template: "%s | Vinlabs Teknologi Indonesia",
+    default: "Vinslab Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
+    template: "%s | Vinslab Teknologi Indonesia",
   },
   description:
-    "Vinlabs Teknologi Indonesia (vinslab.my.id) adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang membantu organisasi mengubah tantangan bisnis kompleks menjadi solusi digital yang cerdas, aman, dan terukur.",
+    "Vinslab Teknologi Indonesia (vinslab.my.id) adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang membantu organisasi mengubah tantangan bisnis kompleks menjadi solusi digital yang cerdas, aman, dan terukur.",
   keywords: [
-    "Vinlabs",
-    "Vinlabs Teknologi Indonesia",
+    "Vinslab",
+    "Vinslab Teknologi Indonesia",
     "vinslab.my.id",
     "Software Engineering Indonesia",
     "Custom Software Development",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: SITE_CONFIG.siteUrl,
     siteName: SITE_CONFIG.companyName,
-    title: "Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
+    title: "Vinslab Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
     description:
       "We turn complex challenges into intelligent digital solutions through engineering, innovation, and purposeful technology.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Vinlabs Teknologi Indonesia — Digital Technology & Engineering",
+    title: "Vinslab Teknologi Indonesia — Digital Technology & Engineering",
     description:
       "Engineering Possibilities. Building What’s Next. Premium software engineering, enterprise integration, and purposeful digital solutions.",
   },

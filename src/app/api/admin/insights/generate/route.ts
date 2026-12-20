@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
   const { topic, generateImage } = parsed.data;
 
   // 1. Generate structured bilingual engineering article via Gemini 2.5 Flash
-  const systemInstruction = `You are a Principal Software Engineer and Technical Editor at Vinlabs Teknologi Indonesia (vinslab.my.id).
+  const systemInstruction = `You are a Principal Software Engineer and Technical Editor at Vinslab Teknologi Indonesia (vinslab.my.id).
 Write an authoritative, educational, practical engineering journal article in BOTH Bahasa Indonesia and English based on the requested topic.
 Avoid generic marketing fluff and hype. Focus on real architectural trade-offs, security, scalability, and engineering lessons.
 

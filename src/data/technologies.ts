@@ -2,7 +2,7 @@ import type { TechCategory } from "@/types/content";
 
 /**
  * Editable technology ecosystem catalog.
- * Adjust items to strictly match the technologies actively supported by Vinlabs.
+ * Adjust items to strictly match the technologies actively supported by Vinslab.
  */
 export const TECHNOLOGY_ECOSYSTEM: TechCategory[] = [
   {

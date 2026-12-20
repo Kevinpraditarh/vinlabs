@@ -223,8 +223,8 @@ export function buildSolutionRecommendation(input: {
 
   const nextSteps = [
     {
-      id: "Kirim ringkasan konfigurasi ini ke tim rekayasa Vinlabs untuk sesi diskusi teknis awal.",
-      en: "Share this structured configuration with Vinlabs engineers for an initial technical discovery call.",
+      id: "Kirim ringkasan konfigurasi ini ke tim rekayasa Vinslab untuk sesi diskusi teknis awal.",
+      en: "Share this structured configuration with Vinslab engineers for an initial technical discovery call.",
     },
     {
       id: "Validasi integrasi sistem eksisting, prioritas modul fase pertama, serta estimasi ruang lingkup.",

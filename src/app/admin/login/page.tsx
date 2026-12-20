@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock, ArrowRight, ShieldCheck } from "lucide-react";
-import { VinlabsLogo } from "@/components/ui/VinlabsLogo";
+import { VinslabLogo } from "@/components/ui/VinslabLogo";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-[#101216] bg-tech-grid px-4 py-12 text-[#F2F3EE]">
       <div className="w-full max-w-md border border-white/12 bg-[#14181E] p-8 sm:p-10">
         <div className="flex items-center justify-between border-b border-white/10 pb-6">
-          <VinlabsLogo />
+          <VinslabLogo />
           <span className="border border-[#D7FF64]/40 bg-[#D7FF64]/10 px-2.5 py-1 font-mono text-[0.65rem] uppercase tracking-wider text-[#D7FF64]">
             ADMIN
           </span>
@@ -49,13 +49,13 @@ export default function AdminLoginPage() {
 
         <div className="mt-7">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#8C9BAA]">
-            VINLABS CONTROL CENTER
+            VINSLAB CONTROL CENTER
           </p>
           <h1 className="font-editorial mt-2 text-2xl font-semibold text-[#F2F3EE]">
             Administrator Sign In
           </h1>
           <p className="mt-2 text-xs leading-relaxed text-[#8C9BAA]">
-            Restricted access for authorized Vinlabs Teknologi Indonesia administrators.
+            Restricted access for authorized Vinslab Teknologi Indonesia administrators.
           </p>
         </div>
 

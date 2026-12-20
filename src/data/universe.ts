@@ -1,8 +1,8 @@
 import type { UniverseNode } from "@/types/content";
 
 /**
- * Interactive topology for the Vinlabs Digital Universe.
- * Each node connects to sibling domains to illustrate how Vinlabs
+ * Interactive topology for the Vinslab Digital Universe.
+ * Each node connects to sibling domains to illustrate how Vinslab
  * engineers integrated technology ecosystems rather than isolated silos.
  */
 export const UNIVERSE_NODES: UniverseNode[] = [
@@ -14,8 +14,8 @@ export const UNIVERSE_NODES: UniverseNode[] = [
     label: { id: "Software Engineering", en: "Software Engineering" },
     shortLabel: { id: "Software Eng.", en: "Software Eng." },
     description: {
-      id: "Inti rekayasa Vinlabs—membangun aplikasi web, layanan backend, dan sistem khusus dengan arsitektur bersih, teruji, dan siap berkembang.",
-      en: "The engineering core of Vinlabs—building custom applications, backend services, and web platforms on clean, tested, scalable foundations.",
+      id: "Inti rekayasa Vinslab—membangun aplikasi web, layanan backend, dan sistem khusus dengan arsitektur bersih, teruji, dan siap berkembang.",
+      en: "The engineering core of Vinslab—building custom applications, backend services, and web platforms on clean, tested, scalable foundations.",
     },
     relatedCapabilities: [
       { id: "Custom Software Development", en: "Custom Software Development" },

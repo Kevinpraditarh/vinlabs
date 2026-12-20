@@ -118,8 +118,8 @@ export function SolutionExplorerSection() {
               <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
               <span>
                 {locale === "id"
-                  ? "Mesin rekomendasi ini menggunakan matriks aturan arsitektur Vinlabs yang terkonfigurasi secara transparan (rule-based)—bukan simulasi AI palsu—untuk membantu Anda menyusun ruang lingkup diskusi awal."
-                  : "This configurator runs on Vinlabs' transparent, configurable rule-based architecture matrix—not a simulated AI call—to help structure your initial scoping conversation."}
+                  ? "Mesin rekomendasi ini menggunakan matriks aturan arsitektur Vinslab yang terkonfigurasi secara transparan (rule-based)—bukan simulasi AI palsu—untuk membantu Anda menyusun ruang lingkup diskusi awal."
+                  : "This configurator runs on Vinslab' transparent, configurable rule-based architecture matrix—not a simulated AI call—to help structure your initial scoping conversation."}
               </span>
             </div>
           </Reveal>
@@ -295,7 +295,7 @@ export function SolutionExplorerSection() {
               {/* Relevant Capabilities */}
               <div className="mt-7">
                 <h4 className="font-mono text-xs uppercase tracking-[0.18em] text-fg-muted">
-                  {locale === "id" ? "Kapabilitas Vinlabs yang Relevan" : "Relevant Capabilities"}
+                  {locale === "id" ? "Kapabilitas Vinslab yang Relevan" : "Relevant Capabilities"}
                 </h4>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {recommendation.capabilities.map((cap, idx) => (

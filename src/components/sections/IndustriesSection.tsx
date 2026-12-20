@@ -29,8 +29,8 @@ export function IndustriesSection() {
           <Reveal delay={0.08} className="lg:col-span-5">
             <p className="text-sm leading-relaxed text-fg-muted sm:text-base">
               {locale === "id"
-                ? "Daftar di bawah merepresentasikan industri target dan area fokus kapabilitas Vinlabs. Setiap solusi dirancang mengikuti regulasi, keamanan data, dan alur kerja spesifik di sektor Anda."
-                : "The sectors below represent Vinlabs' target industries and domain capability focus. Each engagement is tailored to sector-specific operations, data governance, and compliance needs."}
+                ? "Daftar di bawah merepresentasikan industri target dan area fokus kapabilitas Vinslab. Setiap solusi dirancang mengikuti regulasi, keamanan data, dan alur kerja spesifik di sektor Anda."
+                : "The sectors below represent Vinslab' target industries and domain capability focus. Each engagement is tailored to sector-specific operations, data governance, and compliance needs."}
             </p>
           </Reveal>
         </div>
@@ -80,7 +80,7 @@ export function IndustriesSection() {
           <Building2 className="h-3.5 w-3.5 shrink-0" />
           <span>
             {locale === "id"
-              ? "Catatan: Kategori di atas adalah sektor fokus & potensi keahlian Vinlabs, bukan klaim daftar klien aktif tanpa verifikasi."
+              ? "Catatan: Kategori di atas adalah sektor fokus & potensi keahlian Vinslab, bukan klaim daftar klien aktif tanpa verifikasi."
               : "Note: Categories above denote target industries and engineering capability areas, not unverified client endorsements."}
           </span>
         </div>

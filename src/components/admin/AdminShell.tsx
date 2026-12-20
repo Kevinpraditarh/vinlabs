@@ -20,7 +20,7 @@ import {
   X,
   ChevronRight,
 } from "lucide-react";
-import { VinlabsLogo } from "@/components/ui/VinlabsLogo";
+import { VinslabLogo } from "@/components/ui/VinslabLogo";
 
 interface AdminUserInfo {
   id: string;
@@ -88,10 +88,10 @@ export function AdminShell({
       >
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <VinlabsLogo compact />
+            <VinslabLogo compact />
             <div className="leading-tight">
               <div className="font-editorial text-sm font-bold tracking-[0.12em] text-[#F2F3EE]">
-                VINLABS
+                VINSLAB
               </div>
               <div className="font-mono text-[0.58rem] uppercase tracking-[0.18em] text-[#D7FF64]">
                 CONTROL CENTER
@@ -175,7 +175,7 @@ export function AdminShell({
             </button>
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 font-mono text-xs text-[#8C9BAA]">
               <Link href="/admin" className="hover:text-white">
-                VINLABS CONTROL CENTER
+                VINSLAB CONTROL CENTER
               </Link>
               <ChevronRight className="h-3.5 w-3.5" />
               <span className="text-[#D7FF64]">{currentNav.label.toUpperCase()}</span>

@@ -158,7 +158,7 @@ export function ContactSection() {
 
   const buildFallbackMessage = () => {
     return [
-      `Halo Tim Vinlabs,`,
+      `Halo Tim Vinslab,`,
       ``,
       `Nama: ${form.fullName}`,
       `Perusahaan: ${form.company}`,
@@ -208,8 +208,8 @@ export function ContactSection() {
           message:
             data.message ||
             (locale === "id"
-              ? "Permintaan proyek Anda berhasil dikirim ke tim Vinlabs Teknologi Indonesia."
-              : "Your project inquiry has been delivered to Vinlabs Teknologi Indonesia."),
+              ? "Permintaan proyek Anda berhasil dikirim ke tim Vinslab Teknologi Indonesia."
+              : "Your project inquiry has been delivered to Vinslab Teknologi Indonesia."),
         });
         setInquiryPrefill(null);
       } else if (response.status === 503 && data.code === "DELIVERY_NOT_CONFIGURED") {
@@ -267,8 +267,8 @@ export function ContactSection() {
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-fg-secondary sm:text-base">
               {locale === "id"
-                ? "Ceritakan tantangan operasional, rencana produk digital, atau kebutuhan integrasi sistem Anda. Tim rekayasa Vinlabs akan meninjau kebutuhan Anda dan menyiapkan sesi diskusi teknis terarah."
-                : "Share your operational challenges, digital product goals, or integration requirements. Vinlabs engineers will review your brief and propose a focused technical discovery session."}
+                ? "Ceritakan tantangan operasional, rencana produk digital, atau kebutuhan integrasi sistem Anda. Tim rekayasa Vinslab akan meninjau kebutuhan Anda dan menyiapkan sesi diskusi teknis terarah."
+                : "Share your operational challenges, digital product goals, or integration requirements. Vinslab engineers will review your brief and propose a focused technical discovery session."}
             </p>
 
             {/* Step Progress Summary */}
@@ -672,7 +672,7 @@ export function ContactSection() {
                             <Link href="/privacy" className="text-fg-primary underline decoration-[#D7FF64]">
                               Kebijakan Privasi
                             </Link>{" "}
-                            dan mengizinkan Vinlabs Teknologi Indonesia menghubungi saya terkait permintaan proyek ini.
+                            dan mengizinkan Vinslab Teknologi Indonesia menghubungi saya terkait permintaan proyek ini.
                           </>
                         ) : (
                           <>
@@ -680,7 +680,7 @@ export function ContactSection() {
                             <Link href="/privacy" className="text-fg-primary underline decoration-[#D7FF64]">
                               Privacy Policy
                             </Link>{" "}
-                            and consent to Vinlabs Teknologi Indonesia contacting me regarding this inquiry.
+                            and consent to Vinslab Teknologi Indonesia contacting me regarding this inquiry.
                           </>
                         )}
                       </span>

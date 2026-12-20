@@ -2,7 +2,7 @@ import type { ServiceItem } from "@/types/content";
 
 /**
  * Editable capability catalog.
- * Proposed service categories aligned to Vinlabs' core engineering practice.
+ * Proposed service categories aligned to Vinslab' core engineering practice.
  * Update or reorder entries here to reflect current service offerings.
  */
 export const SERVICES: ServiceItem[] = [

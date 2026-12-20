@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.";
+export const alt = "Vinslab Teknologi Indonesia — Engineering Possibilities. Building What’s Next.";
 export const size = {
   width: 1200,
   height: 630,
@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
                 display: "flex",
               }}
             />
-            <span style={{ color: "#F2F3EE", fontWeight: 700 }}>VINLABS</span>
+            <span style={{ color: "#F2F3EE", fontWeight: 700 }}>VINSLAB</span>
           </span>
           <span>vinslab.my.id</span>
         </div>
@@ -79,7 +79,7 @@ export default function OpenGraphImage() {
               lineHeight: 1.4,
             }}
           >
-            Vinlabs Teknologi Indonesia — Turning complex business challenges into intelligent digital solutions.
+            Vinslab Teknologi Indonesia — Turning complex business challenges into intelligent digital solutions.
           </div>
         </div>
 

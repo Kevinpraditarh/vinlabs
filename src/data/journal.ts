@@ -2,7 +2,7 @@ import type { JournalArticle } from "@/types/content";
 
 /**
  * "Behind the Build — Engineering Journal"
- * Technical engineering essays reflecting Vinlabs' architectural principles.
+ * Technical engineering essays reflecting Vinslab' architectural principles.
  * Fully editable or replaceable via a headless CMS / MDX pipeline.
  */
 export const JOURNAL_ARTICLES: JournalArticle[] = [
@@ -20,7 +20,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     },
     readingTimeMinutes: 6,
     publishedLabel: { id: "Catatan Rekayasa // Arsitektur", en: "Engineering Note // Architecture" },
-    authorRole: { id: "Vinlabs Engineering Practice", en: "Vinlabs Engineering Practice" },
+    authorRole: { id: "Vinslab Engineering Practice", en: "Vinslab Engineering Practice" },
     tags: ["Integration", "Event-Driven", "Reliability", "API Design"],
     sections: [
       {
@@ -41,7 +41,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       },
       {
         heading: {
-          id: "Tiga Pilar Integrasi Andal di Vinlabs",
+          id: "Tiga Pilar Integrasi Andal di Vinslab",
           en: "Three Pillars of Resilient Integration Engineering",
         },
         paragraphs: [
@@ -96,7 +96,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     },
     readingTimeMinutes: 5,
     publishedLabel: { id: "Catatan Rekayasa // Web Platform", en: "Engineering Note // Web Platform" },
-    authorRole: { id: "Vinlabs Engineering Practice", en: "Vinlabs Engineering Practice" },
+    authorRole: { id: "Vinslab Engineering Practice", en: "Vinslab Engineering Practice" },
     tags: ["Core Web Vitals", "Security", "Next.js", "Accessibility"],
     sections: [
       {
@@ -168,7 +168,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     },
     readingTimeMinutes: 7,
     publishedLabel: { id: "Catatan Rekayasa // AI Systems", en: "Engineering Note // AI Systems" },
-    authorRole: { id: "Vinlabs Engineering Practice", en: "Vinlabs Engineering Practice" },
+    authorRole: { id: "Vinslab Engineering Practice", en: "Vinslab Engineering Practice" },
     tags: ["Applied AI", "Workflow Automation", "Governance", "Product Strategy"],
     sections: [
       {
@@ -182,8 +182,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
             en: "A common architectural mistake is applying probabilistic AI models to strictly deterministic business rules—such as pricing math, approval routing, or structured recommendation matrices.",
           },
           {
-            id: "Di Vinlabs, kami memisahkan tanggung jawab secara jelas: aturan deterministik ditangani oleh kode yang dapat diuji 100% secara konsisten, sementara AI diterapkan pada area dengan data tidak terstruktur seperti ekstraksi dokumen, klasifikasi permintaan, dan pencarian pengetahuan.",
-            en: "At Vinlabs, we draw a clear boundary: deterministic rules belong in unit-tested application code, while AI adds genuine leverage on unstructured inputs such as document extraction, triage, and grounded knowledge search.",
+            id: "Di Vinslab, kami memisahkan tanggung jawab secara jelas: aturan deterministik ditangani oleh kode yang dapat diuji 100% secara konsisten, sementara AI diterapkan pada area dengan data tidak terstruktur seperti ekstraksi dokumen, klasifikasi permintaan, dan pencarian pengetahuan.",
+            en: "At Vinslab, we draw a clear boundary: deterministic rules belong in unit-tested application code, while AI adds genuine leverage on unstructured inputs such as document extraction, triage, and grounded knowledge search.",
           },
         ],
       },

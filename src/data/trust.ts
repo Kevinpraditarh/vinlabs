@@ -74,8 +74,8 @@ export const VERIFIED_CREDIBILITY_SLOTS: {
     category: { id: "Kemitraan Teknologi & Sertifikasi", en: "Technology Partnerships & Certifications" },
     status: { id: "Slot Siap Diisi (Hanya Kredensial Resmi)", en: "Ready for Official Credentials" },
     guidance: {
-      id: "Hanya menampilkan kemitraan resmi (cloud/platform) atau sertifikasi aktif yang dimiliki Vinlabs Teknologi Indonesia.",
-      en: "Reserved strictly for active official partner tiers and verified certifications held by Vinlabs Teknologi Indonesia.",
+      id: "Hanya menampilkan kemitraan resmi (cloud/platform) atau sertifikasi aktif yang dimiliki Vinslab Teknologi Indonesia.",
+      en: "Reserved strictly for active official partner tiers and verified certifications held by Vinslab Teknologi Indonesia.",
     },
   },
 ];

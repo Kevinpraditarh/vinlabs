@@ -25,7 +25,7 @@ export function InsightsIndexClient({ articles = [] }: { articles?: PublicInsigh
             BEHIND THE BUILD // ENGINEERING JOURNAL
           </p>
           <h1 className="font-editorial mt-3 text-4xl font-semibold leading-[1.06] text-fg-primary sm:text-6xl">
-            {locale === "id" ? "Jurnal Rekayasa Vinlabs" : "Vinlabs Engineering Journal"}
+            {locale === "id" ? "Jurnal Rekayasa Vinslab" : "Vinslab Engineering Journal"}
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-fg-secondary">
             {locale === "id"

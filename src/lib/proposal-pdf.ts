@@ -38,7 +38,7 @@ function formatIdr(amount: number): string {
   return `Rp ${Math.round(amount).toLocaleString("id-ID")}`;
 }
 
-export async function generateVinlabsProposalPdf(data: ProposalData) {
+export async function generateVinslabProposalPdf(data: ProposalData) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const pageWidth = doc.internal.pageSize.getWidth(); // 595.28
@@ -58,7 +58,7 @@ export async function generateVinlabsProposalPdf(data: ProposalData) {
     doc.setTextColor(215, 255, 100);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
-    doc.text("VINLABS", margin, 30);
+    doc.text("VINSLAB", margin, 30);
     doc.setTextColor(140, 155, 170);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7.5);
@@ -82,7 +82,7 @@ export async function generateVinlabsProposalPdf(data: ProposalData) {
     doc.setFontSize(7.5);
     doc.setTextColor(110, 122, 134);
     doc.text(
-      "Vinlabs Teknologi Indonesia  ·  Surabaya, East Java  ·  WhatsApp +62 895-6380-40894  ·  pradita312@gmail.com",
+      "Vinslab Teknologi Indonesia  ·  Surabaya, East Java  ·  WhatsApp +62 895-6380-40894  ·  pradita312@gmail.com",
       margin,
       fy + 4
     );
@@ -121,7 +121,7 @@ export async function generateVinlabsProposalPdf(data: ProposalData) {
   doc.setTextColor(242, 243, 238);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
-  doc.text("VINLABS", margin + 56, 75);
+  doc.text("VINSLAB", margin + 56, 75);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(140, 155, 170);
@@ -432,14 +432,14 @@ export async function generateVinlabsProposalPdf(data: ProposalData) {
   const sigY = Math.max(y + 24, 650);
   const colW = (contentWidth - 40) / 2;
 
-  // Left: Vinlabs
+  // Left: Vinslab
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(90, 102, 114);
   doc.text("Hormat Kami,", margin, sigY);
   doc.setFont("helvetica", "bold");
   doc.setTextColor(16, 18, 22);
-  doc.text("Vinlabs Teknologi Indonesia", margin, sigY + 13);
+  doc.text("Vinslab Teknologi Indonesia", margin, sigY + 13);
 
   doc.setDrawColor(180, 188, 196);
   doc.line(margin, sigY + 72, margin + colW - 20, sigY + 72);

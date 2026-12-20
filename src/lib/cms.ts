@@ -90,28 +90,28 @@ export async function getPublicSiteSettings(): Promise<PublicSiteSettings> {
   const row = await prisma.siteSetting.findUnique({ where: { id: "default" } });
   if (row) return row;
   return {
-    companyName: "Vinlabs Teknologi Indonesia",
-    brandName: "Vinlabs",
+    companyName: "Vinslab Teknologi Indonesia",
+    brandName: "Vinslab",
     tagline: "Engineering Possibilities. Building What’s Next.",
     descriptionId:
-      "Vinlabs Teknologi Indonesia adalah perusahaan teknologi digital dan rekayasa perangkat lunak.",
+      "Vinslab Teknologi Indonesia adalah perusahaan teknologi digital dan rekayasa perangkat lunak.",
     descriptionEn:
-      "Vinlabs Teknologi Indonesia is a digital technology and software engineering company.",
+      "Vinslab Teknologi Indonesia is a digital technology and software engineering company.",
     logoUrl: null,
     faviconUrl: null,
     contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@VINSLAB.MY.ID",
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "",
-    officeAddressId: "[Editable: Alamat Kantor Resmi Vinlabs Teknologi Indonesia]",
-    officeAddressEn: "[Editable: Official Office Address of Vinlabs Teknologi Indonesia]",
+    officeAddressId: "[Editable: Alamat Kantor Resmi Vinslab Teknologi Indonesia]",
+    officeAddressEn: "[Editable: Official Office Address of Vinslab Teknologi Indonesia]",
     businessHoursId: "[Editable: Jam Operasional — mis. Senin–Jumat, 09.00–18.00 WIB]",
     businessHoursEn: "[Editable: Business Hours — e.g., Monday–Friday, 09:00–18:00 WIB]",
     linkedinUrl: "https://linkedin.com",
     githubUrl: "https://github.com",
     instagramUrl: "https://instagram.com",
     seoTitleDefault:
-      "Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
+      "Vinslab Teknologi Indonesia — Engineering Possibilities. Building What’s Next.",
     seoDescriptionDefault:
-      "Vinlabs Teknologi Indonesia (vinslab.my.id) — Digital technology & software engineering.",
+      "Vinslab Teknologi Indonesia (vinslab.my.id) — Digital technology & software engineering.",
     ogImageUrl: null,
   };
 }
