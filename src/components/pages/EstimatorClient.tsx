@@ -137,14 +137,9 @@ export function EstimatorClient() {
       doc.setFillColor(215, 255, 100);
       doc.rect(0, 0, pageWidth, 5, "F");
 
-      // Geometric V Logo Box
-      doc.setDrawColor(70, 78, 88);
-      doc.setLineWidth(1);
-      doc.rect(margin, 28, 34, 34);
-      doc.setTextColor(215, 255, 100);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(18);
-      doc.text("V", margin + 11, 51);
+      // Official Vinslab VL Cantilever Vector Mark
+      const { drawVinslabMarkPdf } = await import("@/lib/proposal-pdf");
+      drawVinslabMarkPdf(doc, margin, 28, 34, { darkSurface: true });
 
       // Brand Name & Subtitle
       doc.setTextColor(242, 243, 238);

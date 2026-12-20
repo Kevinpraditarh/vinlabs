@@ -27,6 +27,7 @@
   --fg-secondary: #cfd5db;
   --fg-muted: #8c9baa;
   --accent: #d7ff64;
+  --brand-accent: #d7ff64;
   --accent-soft: rgba(215, 255, 100, 0.12);
   --accent-border: rgba(215, 255, 100, 0.38);
   --accent-fg: #101216;
@@ -46,6 +47,7 @@
   --fg-secondary: #2a313a;
   --fg-muted: #52606d;
   --accent: #4c6b00;
+  --brand-accent: #628b00;
   --accent-soft: rgba(215, 255, 100, 0.45);
   --accent-border: rgba(76, 107, 0, 0.42);
   --accent-fg: #f2f3ee;

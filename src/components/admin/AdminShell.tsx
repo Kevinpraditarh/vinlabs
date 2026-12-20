@@ -88,7 +88,7 @@ export function AdminShell({
       >
         <div className="flex h-16 items-center justify-between border-b border-white/10 px-5">
           <Link href="/admin" className="flex items-center gap-2.5">
-            <VinslabLogo compact />
+            <VinslabLogo compact forceDark />
             <div className="leading-tight">
               <div className="font-editorial text-sm font-bold tracking-[0.12em] text-[#F2F3EE]">
                 VINSLAB

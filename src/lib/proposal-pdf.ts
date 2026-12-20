@@ -38,6 +38,61 @@ function formatIdr(amount: number): string {
   return `Rp ${Math.round(amount).toLocaleString("id-ID")}`;
 }
 
+/**
+ * Draws the official Vinslab "VL Cantilever" vector emblem directly into a jsPDF instance.
+ * Coordinates map from the 96x96 master brand grid to (x, y, size).
+ */
+export function drawVinslabMarkPdf(
+  doc: import("jspdf").jsPDF,
+  x: number,
+  y: number,
+  size: number,
+  options?: { darkSurface?: boolean }
+) {
+  const s = size / 96;
+  const darkSurface = options?.darkSurface ?? true;
+
+  // Primary V+L Foundation Beam: (8,12)->(27,12)->(54.5,67)->(84,67)->(84,84)->(44,84)
+  if (darkSurface) {
+    doc.setFillColor(242, 243, 238);
+  } else {
+    doc.setFillColor(16, 18, 22);
+  }
+  doc.lines(
+    [
+      [19, 0],
+      [27.5, 55],
+      [29.5, 0],
+      [0, 17],
+      [-40, 0],
+    ],
+    x + 8 * s,
+    y + 12 * s,
+    [s, s],
+    "F",
+    true
+  );
+
+  // Ascending V Vector Chisel: (69,12)->(88,12)->(63,62)->(53.5,43)
+  if (darkSurface) {
+    doc.setFillColor(215, 255, 100);
+  } else {
+    doc.setFillColor(98, 139, 0);
+  }
+  doc.lines(
+    [
+      [19, 0],
+      [-25, 50],
+      [-9.5, -19],
+    ],
+    x + 69 * s,
+    y + 12 * s,
+    [s, s],
+    "F",
+    true
+  );
+}
+
 export async function generateVinslabProposalPdf(data: ProposalData) {
   const { jsPDF } = await import("jspdf");
   const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -55,14 +110,16 @@ export async function generateVinslabProposalPdf(data: ProposalData) {
     doc.setFillColor(215, 255, 100);
     doc.rect(0, 0, pageWidth, 3, "F");
 
-    doc.setTextColor(215, 255, 100);
+    drawVinslabMarkPdf(doc, margin, 18, 28, { darkSurface: true });
+
+    doc.setTextColor(242, 243, 238);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(11);
-    doc.text("VINSLAB", margin, 30);
+    doc.text("VINSLAB", margin + 35, 31);
     doc.setTextColor(140, 155, 170);
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(7.5);
-    doc.text("TEKNOLOGI INDONESIA", margin, 42);
+    doc.setFontSize(7.2);
+    doc.text("TEKNOLOGI INDONESIA", margin + 35, 42);
 
     doc.setTextColor(242, 243, 238);
     doc.setFont("helvetica", "bold");
@@ -109,23 +166,17 @@ export async function generateVinslabProposalPdf(data: ProposalData) {
   doc.setFillColor(215, 255, 100);
   doc.rect(0, 0, pageWidth, 8, "F");
 
-  // Brand Emblem
-  doc.setDrawColor(90, 100, 112);
-  doc.setLineWidth(1.2);
-  doc.rect(margin, 58, 42, 42);
-  doc.setTextColor(215, 255, 100);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(22);
-  doc.text("V", margin + 14, 87);
+  // Brand Emblem — VL Cantilever Vector Mark
+  drawVinslabMarkPdf(doc, margin, 58, 42, { darkSurface: true });
 
   doc.setTextColor(242, 243, 238);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(16);
-  doc.text("VINSLAB", margin + 56, 75);
+  doc.text("VINSLAB", margin + 54, 75);
   doc.setFont("helvetica", "normal");
   doc.setFontSize(8.5);
   doc.setTextColor(140, 155, 170);
-  doc.text("TEKNOLOGI INDONESIA  ·  DIGITAL TECHNOLOGY & ENGINEERING", margin + 56, 91);
+  doc.text("TEKNOLOGI INDONESIA  ·  DIGITAL TECHNOLOGY & ENGINEERING", margin + 54, 91);
 
   // Document Ref Tag
   doc.setTextColor(215, 255, 100);

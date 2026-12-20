@@ -85,6 +85,7 @@ export default function RootLayout({
     name: SITE_CONFIG.companyName,
     alternateName: SITE_CONFIG.brandName,
     url: SITE_CONFIG.siteUrl,
+    logo: `${SITE_CONFIG.siteUrl}/brand/vinslab-app-icon.svg`,
     email: SITE_CONFIG.contactEmail,
     description:
       "Premium digital technology and software engineering company helping businesses transform complex challenges into intelligent digital solutions.",

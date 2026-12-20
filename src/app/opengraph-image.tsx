@@ -34,16 +34,25 @@ export default function OpenGraphImage() {
             color: "#8C9BAA",
           }}
         >
-          <span style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <span
-              style={{
-                width: 14,
-                height: 14,
-                background: "#D7FF64",
-                display: "flex",
-              }}
-            />
-            <span style={{ color: "#F2F3EE", fontWeight: 700 }}>VINSLAB</span>
+          <span style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <svg
+              width="38"
+              height="38"
+              viewBox="0 0 96 96"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M 8 12 H 27 L 54.5 67 H 84 V 84 H 44 Z" fill="#F2F3EE" />
+              <path d="M 69 12 H 88 L 63 62 L 53.5 43 Z" fill="#D7FF64" />
+            </svg>
+            <span style={{ display: "flex", flexDirection: "column", lineHeight: 1.1 }}>
+              <span style={{ color: "#F2F3EE", fontWeight: 700, fontSize: 22, letterSpacing: "0.14em" }}>
+                VINSLAB
+              </span>
+              <span style={{ color: "#8C9BAA", fontSize: 11, letterSpacing: "0.22em", marginTop: 3 }}>
+                TEKNOLOGI INDONESIA
+              </span>
+            </span>
           </span>
           <span>vinslab.my.id</span>
         </div>
