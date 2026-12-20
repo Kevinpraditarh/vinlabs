@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Pencil, Plus, Trash2, X } from "lucide-react";
+import { Pencil, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { AdminToast, ConfirmDialog } from "@/components/admin/AdminFeedback";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
 
@@ -37,6 +37,7 @@ const EMPTY_FORM = {
   subtitleId: "",
   subtitleEn: "",
   contentHtml: "<p>Write your engineering article here...</p>",
+  contentEnHtml: "",
   coverImageUrl: "",
   authorName: "Vinlabs Engineering Practice",
   tagsText: "Architecture, Engineering",
@@ -54,6 +55,9 @@ export default function AdminInsightsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+  const [aiTopic, setAiTopic] = useState("");
+  const [aiGenerateImage, setAiGenerateImage] = useState(true);
+  const [aiLoading, setAiLoading] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<InsightRow | null>(null);
   const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
 
@@ -83,6 +87,7 @@ export default function AdminInsightsPage() {
       subtitleId: row.subtitleId,
       subtitleEn: row.subtitleEn,
       contentHtml: row.contentHtml,
+      contentEnHtml: row.contentEnHtml || "",
       coverImageUrl: row.coverImageUrl || "",
       authorName: row.authorName,
       tagsText: tags.join(", "),
@@ -108,6 +113,7 @@ export default function AdminInsightsPage() {
       subtitleId: form.subtitleId,
       subtitleEn: form.subtitleEn,
       contentHtml: form.contentHtml,
+      contentEnHtml: form.contentEnHtml.trim() || null,
       coverImageUrl: form.coverImageUrl.trim() || null,
       authorName: form.authorName,
       tags: form.tagsText.split(",").map((s) => s.trim()).filter(Boolean),
@@ -133,6 +139,58 @@ export default function AdminInsightsPage() {
     setModalOpen(false);
     setToast({ msg: editingId ? "Article updated." : "Article created.", type: "success" });
     load();
+  };
+
+  const handleGenerateWithAi = async () => {
+    if (aiTopic.trim().length < 5) {
+      setToast({ msg: "Masukkan topik artikel minimal 5 karakter.", type: "error" });
+      return;
+    }
+    setAiLoading(true);
+    try {
+      const res = await fetch("/api/admin/insights/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: aiTopic.trim(),
+          generateImage: aiGenerateImage,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok || !data.article) {
+        setToast({ msg: data.error || "Gagal generate artikel dengan Gemini AI.", type: "error" });
+        return;
+      }
+
+      const a = data.article;
+      setForm((prev) => ({
+        ...prev,
+        titleId: a.titleId || prev.titleId,
+        titleEn: a.titleEn || prev.titleEn,
+        categoryId: a.categoryId || prev.categoryId,
+        categoryEn: a.categoryEn || prev.categoryEn,
+        subtitleId: a.subtitleId || prev.subtitleId,
+        subtitleEn: a.subtitleEn || prev.subtitleEn,
+        contentHtml: a.contentHtml || prev.contentHtml,
+        contentEnHtml: a.contentEnHtml || prev.contentEnHtml,
+        coverImageUrl: a.coverImageUrl || prev.coverImageUrl,
+        tagsText: Array.isArray(a.tags) ? a.tags.join(", ") : prev.tagsText,
+        readingTimeMinutes: a.readingTimeMinutes || prev.readingTimeMinutes,
+        seoTitle: a.seoTitle || prev.seoTitle,
+        seoDescription: a.seoDescription || prev.seoDescription,
+      }));
+
+      setToast({
+        msg: data.imageWarning
+          ? `Artikel selesai dibuat! (${data.imageWarning})`
+          : "Artikel & gambar edukasi berhasil dibuat oleh Gemini AI!",
+        type: "success",
+      });
+    } catch {
+      setToast({ msg: "Koneksi gagal saat memanggil Gemini AI.", type: "error" });
+    } finally {
+      setAiLoading(false);
+    }
   };
 
   const togglePublish = async (row: InsightRow) => {
@@ -235,6 +293,44 @@ export default function AdminInsightsPage() {
               <h2 className="font-editorial text-xl font-semibold">{editingId ? "Edit Article" : "Create Article"}</h2>
               <button type="button" onClick={() => setModalOpen(false)}><X className="h-5 w-5 text-[#8C9BAA]" /></button>
             </div>
+
+            {/* Gemini AI Article & Cover Image Generator */}
+            <div className="mt-5 border border-[#D7FF64]/35 bg-[#101216] p-4">
+              <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#D7FF64]">
+                <Sparkles className="h-4 w-4" />
+                <span>Gemini AI Article &amp; Cover Generator</span>
+              </div>
+              <p className="mt-1.5 text-xs text-[#8C9BAA]">
+                Tulis topik yang ingin Anda bahas, lalu biarkan Gemini AI menyusun judul, ringkasan, isi artikel lengkap (ID &amp; EN), SEO, dan gambar cover edukasinya secara otomatis.
+              </p>
+              <div className="mt-3 flex flex-col gap-3 sm:flex-row">
+                <input
+                  value={aiTopic}
+                  onChange={(e) => setAiTopic(e.target.value)}
+                  placeholder="Contoh: Arsitektur integrasi SIM RS dengan SatuSehat & BPJS yang aman dan tahan gangguan"
+                  className="flex-1 border border-white/15 bg-[#14181E] px-3 py-2.5 text-sm text-white placeholder:text-[#8C9BAA]/70 focus:border-[#D7FF64] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={handleGenerateWithAi}
+                  disabled={aiLoading}
+                  className="inline-flex shrink-0 items-center justify-center gap-2 bg-[#D7FF64] px-4 py-2.5 text-xs font-semibold text-[#101216] transition-opacity hover:opacity-90 disabled:opacity-50"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>{aiLoading ? "Generating..." : "Generate dengan AI"}</span>
+                </button>
+              </div>
+              <label className="mt-3 flex cursor-pointer items-center gap-2 text-xs text-[#CFD5DB]">
+                <input
+                  type="checkbox"
+                  checked={aiGenerateImage}
+                  onChange={(e) => setAiGenerateImage(e.target.checked)}
+                  className="accent-[#D7FF64]"
+                />
+                <span>Sekaligus buatkan gambar cover edukasi (otomatis simpan ke Supabase Storage)</span>
+              </label>
+            </div>
+
             <form onSubmit={handleSave} className="mt-5 space-y-4 text-sm">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
