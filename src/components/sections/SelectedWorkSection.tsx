@@ -48,6 +48,7 @@ function CaseStudyDiagram({ accent }: { accent: "grid" | "nodes" | "layers" }) {
 
 export function SelectedWorkSection({ projects = [] }: { projects?: PublicProjectItem[] }) {
   const { locale, t } = useApp();
+  const featuredProjects = projects.slice(0, 3);
 
   return (
     <section id="projects" className="relative border-b border-border-subtle py-24 sm:py-32">
@@ -82,9 +83,9 @@ export function SelectedWorkSection({ projects = [] }: { projects?: PublicProjec
           </Reveal>
         </div>
 
-        {/* Asymmetric Editorial Case Study Stack */}
+        {/* Asymmetric Editorial Case Study Stack (Top 3 Featured on Homepage) */}
         <div className="space-y-6">
-          {projects.map((study, idx) => (
+          {featuredProjects.map((study, idx) => (
             <Reveal
               key={study.slug}
               delay={idx * 0.06}
@@ -101,8 +102,17 @@ export function SelectedWorkSection({ projects = [] }: { projects?: PublicProjec
                       </span>
                     )}
                   </div>
-                  <div className="my-6 h-36 text-fg-primary">
-                    <CaseStudyDiagram accent={study.visualAccent} />
+                  <div className="my-6 h-40 overflow-hidden border border-border-subtle bg-bg-primary/60 text-fg-primary">
+                    {study.thumbnailUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={study.thumbnailUrl}
+                        alt={t(study.title)}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <CaseStudyDiagram accent={study.visualAccent} />
+                    )}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {study.techStack.slice(0, 5).map((tech) => (
@@ -180,6 +190,22 @@ export function SelectedWorkSection({ projects = [] }: { projects?: PublicProjec
             </Reveal>
           ))}
         </div>
+
+        {projects.length > 3 && (
+          <div className="mt-10 flex justify-center">
+            <Link
+              href="/projects"
+              className="badge-lime inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-semibold transition-opacity hover:opacity-90"
+            >
+              <span>
+                {locale === "id"
+                  ? `Lihat Semua ${projects.length} Studi Kasus`
+                  : `Explore All ${projects.length} Case Studies`}
+              </span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

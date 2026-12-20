@@ -63,6 +63,17 @@ export function ProjectDetailClient({ study }: { study: PublicProjectItem }) {
           </div>
         </header>
 
+        {study.thumbnailUrl && (
+          <div className="mt-8 overflow-hidden border border-border-subtle bg-bg-surface/40">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={study.thumbnailUrl}
+              alt={t(study.title)}
+              className="max-h-[460px] w-full object-cover"
+            />
+          </div>
+        )}
+
         {/* Challenge & Solution Split */}
         <section className="mt-12 grid grid-cols-1 gap-px border border-border-subtle bg-border-subtle md:grid-cols-2">
           <div className="bg-bg-primary p-7 sm:p-9">

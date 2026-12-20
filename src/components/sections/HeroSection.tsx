@@ -158,6 +158,32 @@ export function HeroSection() {
             <HeroEcosystemVisual />
           </div>
         </div>
+
+        {/* Compact Production Proof Bar */}
+        <div className="mt-14 border-t border-border-subtle pt-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <span className="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-fg-muted">
+              {locale === "id" ? "PENGALAMAN PRODUKSI NYATA" : "PROVEN PRODUCTION DELIVERY"}
+            </span>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-fg-secondary">
+              <a href="#projects" className="transition-colors hover:text-accent">
+                Healthcare SIM RS &amp; BPJS
+              </a>
+              <span className="text-border-strong">/</span>
+              <a href="#projects" className="transition-colors hover:text-accent">
+                Flutter &amp; Golang Mobile
+              </a>
+              <span className="text-border-strong">/</span>
+              <a href="#projects" className="transition-colors hover:text-accent">
+                Enterprise Mini ERP
+              </a>
+              <span className="text-border-strong">/</span>
+              <a href="#projects" className="transition-colors hover:text-accent">
+                Network &amp; Security
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
