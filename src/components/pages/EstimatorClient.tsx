@@ -44,8 +44,8 @@ export function EstimatorClient() {
 
   const priceDisplay =
     locale === "id"
-      ? `Rp ${est.minIdr} Jt – Rp ${est.maxIdr} Jt`
-      : `$${est.minUsdK}k – $${est.maxUsdK}k USD`;
+      ? `Mulai dari Rp ${est.minIdr} Jt`
+      : `Starting from IDR ${est.minIdr}M (~$${est.minUsdK}k)`;
 
   const durationDisplay =
     locale === "id"
@@ -388,7 +388,9 @@ export function EstimatorClient() {
 
               <div className="mt-6">
                 <span className="block font-mono text-xs text-fg-muted">
-                  {locale === "id" ? "Rentang Estimasi Investasi" : "Estimated Investment Range"}
+                  {locale === "id"
+                    ? "Estimasi Investasi Awal (Standar Surabaya)"
+                    : "Starting Investment Estimate (Surabaya, ID)"}
                 </span>
                 <div className="font-editorial mt-2 text-3xl font-bold text-fg-primary sm:text-4xl">
                   {priceDisplay}
