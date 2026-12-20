@@ -51,6 +51,7 @@ export const NAV_ITEMS: {
   { id: "solutions", href: "/#capabilities", label: { id: "Solusi", en: "Solutions" } },
   { id: "projects", href: "/#projects", label: { id: "Proyek", en: "Projects" } },
   { id: "insights", href: "/#insights", label: { id: "Jurnal", en: "Insights" } },
+  { id: "estimator", href: "/estimator", label: { id: "Estimator", en: "Estimator" } },
   { id: "contact", href: "/#contact", label: { id: "Kontak", en: "Contact" } },
 ];
 
