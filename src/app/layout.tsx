@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "AqiMPs-XyhQTf5JNMh6faq7qXTGWalW49aSYXfdbPgE",
+    google: "q3AxbxNmlPqHj6ZSDrt0GJSTNMJW10IVBCDDntU0uXE",
   },
 };
 
