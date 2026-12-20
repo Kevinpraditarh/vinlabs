@@ -37,8 +37,8 @@ export async function uploadMediaFile(params: {
     return { url: publicUrl, storage: "supabase" };
   }
 
-  // On Netlify / serverless read-only environments, require Supabase Storage config
-  if (process.env.NETLIFY === "true" || process.env.NODE_ENV === "production") {
+  // On Vercel / serverless read-only environments, require Supabase Storage config
+  if (process.env.VERCEL === "1" || process.env.NODE_ENV === "production") {
     throw new Error(
       "Supabase Storage is not configured. Set SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and SUPABASE_STORAGE_BUCKET in your environment variables."
     );
