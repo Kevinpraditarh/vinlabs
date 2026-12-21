@@ -261,7 +261,7 @@ export function ContactSection() {
           {/* Left Editorial Column */}
           <Reveal className="lg:col-span-5">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
-              {locale === "id" ? "11 // MULAI PROYEK BERSAMA" : "11 // CONTACT & START A PROJECT"}
+              {locale === "id" ? "12 // MULAI PROYEK BERSAMA" : "12 // CONTACT & START A PROJECT"}
             </p>
             <h2 className="font-editorial mt-3 text-4xl font-semibold leading-[1.06] text-fg-primary sm:text-5xl">
               Have an Idea?

@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   companyName: "Vinslab Teknologi Indonesia",
   brandName: "Vinslab",
   domain: "vinslab.my.id",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://vinslab.my.id",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.vinslab.my.id",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "pradita312@gmail.com",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "62895638040894",
   // Verified corporate & location details
@@ -33,7 +33,7 @@ export const SITE_CONFIG = {
     },
     {
       label: "Portfolio",
-      href: "https://kevinpraditarh.netlify.com",
+      href: "https://kevinpraditarh.vinslab.my.id",
       editableNote: "Founder Portfolio",
     },
     {

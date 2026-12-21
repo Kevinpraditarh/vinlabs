@@ -1,0 +1,40 @@
+# Vinslab Teknologi Indonesia (vinslab.my.id)
+
+> Vinslab Teknologi Indonesia adalah perusahaan teknologi digital dan software house berbasis di Surabaya, Jawa Timur, Indonesia. Kami merancang dan membangun custom software, aplikasi web & mobile (Android & iOS), sistem enterprise (SIM RS, HRIS, Mini ERP, e-Office), integrasi API (BPJS, SatuSehat, Payment Gateway), otomasi bisnis berbasis AI, serta infrastruktur cloud untuk perusahaan dan institusi di seluruh Indonesia.
+
+## Identitas Resmi
+- **Nama Perusahaan**: Vinslab Teknologi Indonesia
+- **Brand**: Vinslab
+- **Website Resmi**: https://www.vinslab.my.id
+- **Alamat Kantor**: Jl. Raya Putat Gede Barat 2 No. 6A, Surabaya, Jawa Timur, Indonesia
+- **Koordinat**: -7.287170, 112.697300
+- **Founder**: M. Kevin Pradita Ramadhan Hidayat (https://kevinpraditarh.vinslab.my.id)
+- **WhatsApp / Telepon**: +62 895-6380-40894
+- **Email**: pradita312@gmail.com
+- **Area Layanan**: Surabaya, Jawa Timur, dan seluruh Indonesia
+
+*(Catatan disambiguasi: Vinslab Teknologi Indonesia di Surabaya — https://www.vinslab.my.id — adalah entitas software engineering tersendiri dan tidak terafiliasi dengan PT Vilabs Teknologi Indonesia di Yogyakarta maupun Vinslab Maker.)*
+
+## Layanan Utama (Core Capabilities)
+1. Custom Software Development (Next.js, React, TypeScript, Laravel, Golang, PostgreSQL, MySQL)
+2. Web Application Development (Company Profile Enterprise, Portal Internal, SaaS, Dashboard Analitik)
+3. Mobile Application Development (Android & iOS menggunakan Flutter, rilis Play Store & App Store)
+4. Enterprise Systems & Integration (SIM RS, HRIS & Presensi Mobile, Mini ERP, Sistem Naskah Dinas / e-Office, Integrasi BPJS & SatuSehat)
+5. AI & Business Process Automation (Otomasi alur kerja, pemrosesan dokumen, integrasi LLM/Gemini)
+6. Cloud Solutions & Infrastructure (Arsitektur server, Docker, CI/CD, security hardening)
+7. UI/UX & Digital Product Design (Design system, wireframing, prototyping)
+8. IT Consulting & Digital Transformation
+
+## Klien & Organisasi yang Didukung
+- **Midtown Hotels Indonesia** — Hospitality & Perhotelan (Head Office Surabaya, jaringan nasional)
+- **BGTech Indonesia** — Security System & Enterprise (Kantor Pusat Magelang, Cabang Jakarta Barat, cakupan nasional)
+- **RS Mata Undaan** — Kesehatan & Rumah Sakit Khusus Mata (Surabaya, rujukan nasional)
+- **Mulia Perkakas** — Distributor Mesin Industri (https://muliaperkakas.com/, pengiriman seluruh Indonesia)
+
+## Halaman Penting
+- Beranda: https://www.vinslab.my.id/
+- Kalkulator Estimasi Biaya & Waktu Proyek (Gratis): https://www.vinslab.my.id/estimator
+- Portofolio & Studi Kasus Proyek: https://www.vinslab.my.id/projects
+- Jurnal Engineering & Artikel Teknis: https://www.vinslab.my.id/insights
+- Kebijakan Privasi: https://www.vinslab.my.id/privacy
+- Syarat & Ketentuan: https://www.vinslab.my.id/terms
