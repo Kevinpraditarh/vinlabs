@@ -74,14 +74,14 @@ export function TrustCredibilitySection({
               {clients.map((client) => (
                 <div
                   key={client.id}
-                  className="flex h-24 items-center justify-center border border-border-subtle bg-white px-5 py-3 text-center"
+                  className="flex h-24 items-center justify-center overflow-hidden border border-border-subtle bg-white px-4 py-2 text-center"
                 >
                   {client.logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={client.logoUrl}
                       alt={client.companyName}
-                      className="max-h-16 max-w-full object-contain"
+                      className="max-h-20 max-w-full object-contain"
                     />
                   ) : (
                     <span className="font-editorial text-sm font-semibold text-[#101216]">

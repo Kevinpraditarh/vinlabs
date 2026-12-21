@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowUpRight, Globe2, MapPin } from "lucide-react";
+import { ArrowUpRight, Globe2 } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import type { PublicClientItem } from "@/lib/cms";
 import { Reveal } from "@/components/ui/Reveal";
@@ -9,44 +9,39 @@ import { Reveal } from "@/components/ui/Reveal";
 interface ClientMeta {
   segmentId: string;
   segmentEn: string;
-  scopeId: string;
-  scopeEn: string;
   tierId: string;
   tierEn: string;
+  logoScaleClass?: string;
 }
 
 const CLIENT_META_BY_NAME: Record<string, ClientMeta> = {
   "midtown hotels indonesia": {
     segmentId: "Hospitality & Perhotelan",
     segmentEn: "Hospitality & Hotels",
-    scopeId: "Head Office Surabaya · Jaringan bisnis di seluruh Indonesia",
-    scopeEn: "Surabaya HQ · Nationwide hospitality network across Indonesia",
-    tierId: "Enterprise Client",
-    tierEn: "Enterprise Client",
+    tierId: "Enterprise",
+    tierEn: "Enterprise",
+    logoScaleClass: "scale-[1.45]",
   },
   "bgtech indonesia": {
     segmentId: "Security System & Enterprise",
     segmentEn: "Security Systems & Enterprise",
-    scopeId: "Kantor Pusat Magelang · Cabang Jakarta Barat · Cakupan Nasional",
-    scopeEn: "Magelang HQ · West Jakarta Branch · Nationwide coverage",
-    tierId: "Enterprise Client",
-    tierEn: "Enterprise Client",
+    tierId: "Enterprise",
+    tierEn: "Enterprise",
+    logoScaleClass: "scale-[1.12]",
   },
   "rs mata undaan": {
     segmentId: "Kesehatan & Rumah Sakit",
     segmentEn: "Healthcare & Hospital",
-    scopeId: "Surabaya · Rujukan layanan pasien dari seluruh Indonesia",
-    scopeEn: "Surabaya · Specialist referral hospital serving patients nationwide",
-    tierId: "Enterprise Client",
-    tierEn: "Enterprise Client",
+    tierId: "Enterprise",
+    tierEn: "Enterprise",
+    logoScaleClass: "scale-[1.35]",
   },
   "mulia perkakas": {
     segmentId: "Distributor Mesin Industri",
-    segmentEn: "Industrial Machinery Distribution",
-    scopeId: "Distributor mesin industri · Pengiriman ke seluruh Indonesia",
-    scopeEn: "Industrial machinery distributor · Nationwide Indonesia shipping",
-    tierId: "Growing Enterprise / UMKM Besar",
-    tierEn: "Large SME / National Distributor",
+    segmentEn: "Industrial Machinery",
+    tierId: "Industrial",
+    tierEn: "Industrial",
+    logoScaleClass: "scale-[1.12]",
   },
 };
 
@@ -58,8 +53,6 @@ function getClientMeta(companyName: string): ClientMeta {
   return {
     segmentId: "Mitra & Klien",
     segmentEn: "Client & Partner",
-    scopeId: "Kolaborasi solusi digital & rekayasa sistem",
-    scopeEn: "Digital solution & software engineering collaboration",
     tierId: "Verified Client",
     tierEn: "Verified Client",
   };
@@ -104,14 +97,14 @@ export function ClientsShowcaseSection({
               <Globe2 className="h-3.5 w-3.5 text-accent" />
               <span>
                 {locale === "id"
-                  ? "Jangkauan implementasi seluruh Indonesia"
-                  : "Nationwide implementation across Indonesia"}
+                  ? "Implementasi di seluruh Indonesia"
+                  : "Nationwide implementation"}
               </span>
             </div>
           </Reveal>
         </div>
 
-        {/* Client Cards Grid */}
+        {/* Clean Minimalist Client Cards Grid */}
         <div className="grid grid-cols-1 gap-px border border-border-subtle bg-border-subtle sm:grid-cols-2 lg:grid-cols-4">
           {clients.map((client, idx) => {
             const meta = getClientMeta(client.companyName);
@@ -130,15 +123,15 @@ export function ClientsShowcaseSection({
                     )}
                   </div>
 
-                  {/* Uniform crisp white logo plaque (clean on both Dark & Light mode) */}
-                  <div className="flex h-28 w-full items-center justify-center border border-border-subtle bg-white p-4 transition-transform duration-300 group-hover:border-border-strong">
+                  {/* Uniform crisp white logo plaque with balanced scale */}
+                  <div className="flex h-32 w-full items-center justify-center overflow-hidden border border-border-subtle bg-white p-3 transition-colors duration-300 group-hover:border-border-strong">
                     {client.logoUrl ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={client.logoUrl}
                         alt={client.companyName}
                         loading="lazy"
-                        className="max-h-20 max-w-[85%] object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                        className={`max-h-24 max-w-[90%] object-contain transition-transform duration-300 ${meta.logoScaleClass || ""}`}
                       />
                     ) : (
                       <span className="font-editorial text-base font-bold text-[#101216]">
@@ -154,12 +147,6 @@ export function ClientsShowcaseSection({
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.1em] text-fg-muted">
                     {locale === "id" ? meta.segmentId : meta.segmentEn}
                   </p>
-                </div>
-
-                {/* Reach / Location Footer */}
-                <div className="mt-4 flex items-start gap-2 border-t border-border-subtle pt-3.5 text-xs leading-relaxed text-fg-muted">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
-                  <span>{locale === "id" ? meta.scopeId : meta.scopeEn}</span>
                 </div>
               </div>
             );
