@@ -17,12 +17,12 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           background: "#101216",
-          border: "3px solid #222933",
+          borderRadius: "50%",
         }}
       >
         <svg
-          width="68"
-          height="68"
+          width="60"
+          height="60"
           viewBox="0 0 96 96"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

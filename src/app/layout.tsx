@@ -43,10 +43,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   icons: {
-    icon: [
-      { url: "/icon", sizes: "96x96", type: "image/png" },
-      { url: "/brand/vinslab-app-icon.svg", type: "image/svg+xml" },
-    ],
+    icon: [{ url: "/icon", sizes: "96x96", type: "image/png" }],
     shortcut: "/icon",
     apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
   },
