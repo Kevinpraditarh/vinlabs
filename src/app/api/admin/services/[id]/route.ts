@@ -84,6 +84,9 @@ export async function PATCH(
   });
 
   revalidatePath("/");
+  revalidatePath("/services");
+  revalidatePath(`/services/${updated.slug}`);
+  revalidatePath("/sitemap.xml");
   return NextResponse.json({ ok: true, item: updated });
 }
 
@@ -114,5 +117,8 @@ export async function DELETE(
   });
 
   revalidatePath("/");
+  revalidatePath("/services");
+  revalidatePath(`/services/${existing.slug}`);
+  revalidatePath("/sitemap.xml");
   return NextResponse.json({ ok: true });
 }

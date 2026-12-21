@@ -94,13 +94,22 @@ export function Footer() {
               {SERVICES.slice(0, 6).map((service) => (
                 <li key={service.id}>
                   <Link
-                    href={`/#capabilities`}
+                    href={`/services/${service.slug}`}
                     className="text-fg-secondary transition-colors hover:text-fg-primary"
                   >
                     {t(service.title)}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                >
+                  <span>{locale === "id" ? "Semua Layanan" : "All Services"}</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </Link>
+              </li>
             </ul>
           </div>
 

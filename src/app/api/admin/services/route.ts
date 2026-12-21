@@ -91,5 +91,7 @@ export async function POST(request: NextRequest) {
   });
 
   revalidatePath("/");
+  revalidatePath("/services");
+  revalidatePath("/sitemap.xml");
   return NextResponse.json({ ok: true, item: created }, { status: 201 });
 }

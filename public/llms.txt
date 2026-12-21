@@ -33,6 +33,15 @@
 
 ## Halaman Penting
 - Beranda: https://www.vinslab.my.id/
+- Katalog Layanan Lengkap: https://www.vinslab.my.id/services
+  - Custom Software: https://www.vinslab.my.id/services/custom-software-development
+  - Web Application: https://www.vinslab.my.id/services/web-application-development
+  - Mobile Application (Android & iOS): https://www.vinslab.my.id/services/mobile-application-development
+  - Enterprise Systems (SIM RS, HRIS, Mini ERP): https://www.vinslab.my.id/services/enterprise-systems-integration
+  - AI & Business Process Automation: https://www.vinslab.my.id/services/ai-business-process-automation
+  - Cloud Solutions & Infrastructure: https://www.vinslab.my.id/services/cloud-solutions-infrastructure
+  - UI/UX & Digital Product Design: https://www.vinslab.my.id/services/ui-ux-digital-product-design
+  - IT Consulting & Digital Transformation: https://www.vinslab.my.id/services/it-consulting-digital-transformation
 - Kalkulator Estimasi Biaya & Waktu Proyek (Gratis): https://www.vinslab.my.id/estimator
 - Portofolio & Studi Kasus Proyek: https://www.vinslab.my.id/projects
 - Jurnal Engineering & Artikel Teknis: https://www.vinslab.my.id/insights

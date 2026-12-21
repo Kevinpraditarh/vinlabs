@@ -211,8 +211,8 @@ export default function RootLayout({
             "@type": "SiteNavigationElement",
             position: 4,
             name: "Layanan & Kapabilitas",
-            description: "8 kapabilitas rekayasa digital: Custom Software, Web, Mobile, Enterprise Systems, AI, Cloud, UI/UX, dan IT Consulting.",
-            url: `${baseUrl}/#capabilities`,
+            description: "8 kapabilitas rekayasa digital: Custom Software, Web, Mobile, Enterprise Systems (SIM RS, HRIS, ERP), AI, Cloud, UI/UX, dan IT Consulting.",
+            url: `${baseUrl}/services`,
           },
           {
             "@type": "SiteNavigationElement",

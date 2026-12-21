@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/data/site";
-import { getPublicInsights, getPublicProjects } from "@/lib/cms";
+import { getPublicInsights, getPublicProjects, getPublicServices } from "@/lib/cms";
 
 export const revalidate = 300;
 
@@ -13,7 +13,8 @@ function toAbsoluteUrl(baseUrl: string, path: string | null): string | undefined
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_CONFIG.siteUrl.replace(/\/$/, "");
   const now = new Date();
-  const [projects, insights] = await Promise.all([
+  const [services, projects, insights] = await Promise.all([
+    getPublicServices(),
     getPublicProjects(),
     getPublicInsights(),
   ]);
@@ -25,6 +26,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly",
       priority: 1,
       images: [`${baseUrl}/brand/gbp/02-vinslab-cover-banner.png`],
+    },
+    {
+      url: `${baseUrl}/services`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
     {
       url: `${baseUrl}/estimator`,
@@ -58,6 +65,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   const caseStudyRoutes: MetadataRoute.Sitemap = projects.map((study) => {
     const img = toAbsoluteUrl(baseUrl, study.thumbnailUrl);
     return {
@@ -80,5 +94,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  return [...staticRoutes, ...caseStudyRoutes, ...journalRoutes];
+  return [...staticRoutes, ...serviceRoutes, ...caseStudyRoutes, ...journalRoutes];
 }

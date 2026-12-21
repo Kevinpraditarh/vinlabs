@@ -136,6 +136,25 @@ export async function getPublicServices(): Promise<ServiceItem[]> {
   }));
 }
 
+export async function getPublicServiceBySlug(slug: string): Promise<ServiceItem | null> {
+  const r = await prisma.service.findFirst({
+    where: { slug, isActive: true },
+  });
+  if (!r) return null;
+  return {
+    id: r.id,
+    code: r.code,
+    slug: r.slug,
+    title: { id: r.titleId, en: r.titleEn },
+    shortDescription: { id: r.shortDescriptionId, en: r.shortDescriptionEn },
+    problemsSolved: safeJsonParse<LocalizedText[]>(r.problemsSolved, []),
+    capabilities: safeJsonParse<LocalizedText[]>(r.capabilities, []),
+    ctaLabel: { id: r.ctaLabelId, en: r.ctaLabelEn },
+    visualType: (r.visualType as ServiceItem["visualType"]) || "custom-software",
+    universeNodeId: r.universeNodeId,
+  };
+}
+
 function mapProject(r: {
   id: string;
   slug: string;

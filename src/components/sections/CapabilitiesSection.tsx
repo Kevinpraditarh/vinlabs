@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Layers } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { SERVICES } from "@/data/services";
@@ -261,11 +262,13 @@ export function CapabilitiesSection({ services = SERVICES }: { services?: Servic
 
             {/* Bottom CTA */}
             <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
-              <span className="font-mono text-xs text-fg-muted">
-                {locale === "id"
-                  ? "Cakupan dapat disesuaikan sesuai fase proyek Anda."
-                  : "Scope configurable to your delivery phase."}
-              </span>
+              <Link
+                href={`/services/${activeService.slug}`}
+                className="inline-flex items-center gap-2 border border-border-strong bg-bg-primary px-4 py-3 font-mono text-xs font-medium text-fg-primary transition-colors hover:border-[#D7FF64] hover:text-accent"
+              >
+                <span>{locale === "id" ? "Detail Lengkap Layanan" : "Full Service Specification"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
               <button
                 type="button"
                 onClick={() => handleServiceInquiry(activeService)}
