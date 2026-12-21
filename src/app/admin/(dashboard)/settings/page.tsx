@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { KeyRound, Save } from "lucide-react";
+import { ArrowUpRight, KeyRound, Save, Sparkles } from "lucide-react";
 import { AdminToast } from "@/components/admin/AdminFeedback";
 
 interface SiteSettingForm {
@@ -25,6 +25,18 @@ interface SiteSettingForm {
   seoTitleDefault: string;
   seoDescriptionDefault: string;
   ogImageUrl: string;
+  promoEnabled: boolean;
+  promoBadgeId: string;
+  promoBadgeEn: string;
+  promoTitleId: string;
+  promoTitleEn: string;
+  promoDescriptionId: string;
+  promoDescriptionEn: string;
+  promoCtaLabelId: string;
+  promoCtaLabelEn: string;
+  promoCtaUrl: string;
+  promoImageUrl: string;
+  promoDelaySeconds: number;
 }
 
 export default function AdminSettingsPage() {
@@ -79,6 +91,18 @@ export default function AdminSettingsPage() {
             seoTitleDefault: res.setting.seoTitleDefault || "",
             seoDescriptionDefault: res.setting.seoDescriptionDefault || "",
             ogImageUrl: res.setting.ogImageUrl || "",
+            promoEnabled: Boolean(res.setting.promoEnabled),
+            promoBadgeId: res.setting.promoBadgeId || "",
+            promoBadgeEn: res.setting.promoBadgeEn || "",
+            promoTitleId: res.setting.promoTitleId || "",
+            promoTitleEn: res.setting.promoTitleEn || "",
+            promoDescriptionId: res.setting.promoDescriptionId || "",
+            promoDescriptionEn: res.setting.promoDescriptionEn || "",
+            promoCtaLabelId: res.setting.promoCtaLabelId || "",
+            promoCtaLabelEn: res.setting.promoCtaLabelEn || "",
+            promoCtaUrl: res.setting.promoCtaUrl || "/estimator",
+            promoImageUrl: res.setting.promoImageUrl || "",
+            promoDelaySeconds: Number(res.setting.promoDelaySeconds) || 7,
           });
         }
       });
@@ -96,6 +120,8 @@ export default function AdminSettingsPage() {
         logoUrl: form.logoUrl.trim() || null,
         faviconUrl: form.faviconUrl.trim() || null,
         ogImageUrl: form.ogImageUrl.trim() || null,
+        promoImageUrl: form.promoImageUrl.trim() || null,
+        promoDelaySeconds: Math.max(3, Math.min(60, Number(form.promoDelaySeconds) || 7)),
       }),
     });
     const data = await res.json().catch(() => ({}));
@@ -249,6 +275,174 @@ export default function AdminSettingsPage() {
           </div>
         </div>
       </section>
+
+      {/* Smart Promo Slide-in Card */}
+      <section className="space-y-5 border border-white/10 bg-[#14181E] p-6 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
+          <div>
+            <h2 className="font-mono text-xs uppercase tracking-wider text-[#D7FF64]">
+              04 // Smart Promo Slide-in Card
+            </h2>
+            <p className="mt-1 text-xs text-[#8C9BAA]">
+              Kartu promo elegan yang muncul halus di pojok kiri bawah setelah pengunjung scroll atau beberapa detik. Aman SEO &amp; muncul 1× per sesi.
+            </p>
+          </div>
+          <label className="inline-flex cursor-pointer items-center gap-3 border border-white/15 bg-[#101216] px-3.5 py-2">
+            <input
+              type="checkbox"
+              checked={form.promoEnabled}
+              onChange={(e) => setForm({ ...form, promoEnabled: e.target.checked })}
+              className="h-4 w-4 accent-[#D7FF64]"
+            />
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
+              {form.promoEnabled ? "Active (ON)" : "Disabled (OFF)"}
+            </span>
+          </label>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">Badge Label (ID)</label>
+            <input
+              value={form.promoBadgeId}
+              onChange={(e) => setForm({ ...form, promoBadgeId: e.target.value })}
+              placeholder="PROMO & ESTIMASI GRATIS"
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">Badge Label (EN)</label>
+            <input
+              value={form.promoBadgeEn}
+              onChange={(e) => setForm({ ...form, promoBadgeEn: e.target.value })}
+              placeholder="FREE ESTIMATION"
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">Promo Title (ID)</label>
+            <input
+              value={form.promoTitleId}
+              onChange={(e) => setForm({ ...form, promoTitleId: e.target.value })}
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">Promo Title (EN)</label>
+            <input
+              value={form.promoTitleEn}
+              onChange={(e) => setForm({ ...form, promoTitleEn: e.target.value })}
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">Description (ID)</label>
+            <textarea
+              rows={2}
+              value={form.promoDescriptionId}
+              onChange={(e) => setForm({ ...form, promoDescriptionId: e.target.value })}
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">Description (EN)</label>
+            <textarea
+              rows={2}
+              value={form.promoDescriptionEn}
+              onChange={(e) => setForm({ ...form, promoDescriptionEn: e.target.value })}
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">CTA Button Text (ID)</label>
+            <input
+              value={form.promoCtaLabelId}
+              onChange={(e) => setForm({ ...form, promoCtaLabelId: e.target.value })}
+              placeholder="Coba Estimator Gratis"
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">CTA Button Text (EN)</label>
+            <input
+              value={form.promoCtaLabelEn}
+              onChange={(e) => setForm({ ...form, promoCtaLabelEn: e.target.value })}
+              placeholder="Try Free Estimator"
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">CTA Target URL (e.g. /estimator, #contact, atau https://wa.me/...)</label>
+            <input
+              value={form.promoCtaUrl}
+              onChange={(e) => setForm({ ...form, promoCtaUrl: e.target.value })}
+              placeholder="/estimator"
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#8C9BAA]">Delay Muncul (detik, 3–60)</label>
+            <input
+              type="number"
+              min={3}
+              max={60}
+              value={form.promoDelaySeconds}
+              onChange={(e) => setForm({ ...form, promoDelaySeconds: Number(e.target.value) })}
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+          <div className="sm:col-span-2">
+            <label className="block text-xs text-[#8C9BAA]">Optional Promo Image URL (copy dari Media Library)</label>
+            <input
+              value={form.promoImageUrl}
+              onChange={(e) => setForm({ ...form, promoImageUrl: e.target.value })}
+              placeholder="Kosongkan jika ingin tampilan teks editorial bersih"
+              className="mt-1 w-full border border-white/15 bg-[#101216] px-3 py-2 text-white"
+            />
+          </div>
+        </div>
+
+        {/* Live Mini Preview */}
+        <div className="border-t border-white/10 pt-4">
+          <p className="mb-3 font-mono text-[10px] uppercase tracking-wider text-[#8C9BAA]">
+            Live Preview (Tampilan di Website Publik)
+          </p>
+          <div className="max-w-sm border border-white/15 bg-[#101216]">
+            <div className="h-[2px] w-full bg-[#D7FF64]" />
+            {form.promoImageUrl.trim() && (
+              <div className="aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-[#14181E]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={form.promoImageUrl}
+                  alt="Promo preview"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            )}
+            <div className="p-4">
+              {form.promoBadgeId && (
+                <div className="mb-2 inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#D7FF64]">
+                  <Sparkles className="h-3 w-3" />
+                  <span>{form.promoBadgeId}</span>
+                </div>
+              )}
+              <p className="font-editorial text-sm font-semibold text-[#F2F3EE]">
+                {form.promoTitleId || "Judul Promo"}
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#8C9BAA]">
+                {form.promoDescriptionId || "Deskripsi singkat promo atau pengumuman."}
+              </p>
+              <div className="mt-3 flex items-center gap-2">
+                <span className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#D7FF64] px-3 py-2 text-xs font-semibold text-[#101216]">
+                  <span>{form.promoCtaLabelId || "Lihat Detail"}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+                <span className="border border-white/15 px-3 py-2 text-xs text-[#8C9BAA]">Nanti</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </form>
 
       {/* Admin Account & Password Security */}
@@ -256,7 +450,7 @@ export default function AdminSettingsPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <h2 className="font-mono text-xs uppercase tracking-wider text-[#D7FF64]">
-              04 // Admin Account &amp; Password
+              05 // Admin Account &amp; Password
             </h2>
             <p className="mt-1 text-xs text-[#8C9BAA]">
               Ubah nama, email login (username), atau password administrator Anda. Password saat ini wajib diisi untuk konfirmasi.

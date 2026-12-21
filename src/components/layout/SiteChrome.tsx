@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { PromoSlideInCard } from "@/components/ui/PromoSlideInCard";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -27,6 +28,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <Navbar />
       <main id="main-content">{children}</main>
       <Footer />
+      <PromoSlideInCard />
       <FloatingWhatsApp />
     </>
   );

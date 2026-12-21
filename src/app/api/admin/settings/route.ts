@@ -24,6 +24,18 @@ const settingsSchema = z.object({
   seoTitleDefault: z.string().trim().optional(),
   seoDescriptionDefault: z.string().trim().optional(),
   ogImageUrl: z.string().trim().nullable().optional(),
+  promoEnabled: z.boolean().optional(),
+  promoBadgeId: z.string().trim().max(80).optional(),
+  promoBadgeEn: z.string().trim().max(80).optional(),
+  promoTitleId: z.string().trim().max(160).optional(),
+  promoTitleEn: z.string().trim().max(160).optional(),
+  promoDescriptionId: z.string().trim().max(400).optional(),
+  promoDescriptionEn: z.string().trim().max(400).optional(),
+  promoCtaLabelId: z.string().trim().max(60).optional(),
+  promoCtaLabelEn: z.string().trim().max(60).optional(),
+  promoCtaUrl: z.string().trim().max(300).optional(),
+  promoImageUrl: z.string().trim().nullable().optional(),
+  promoDelaySeconds: z.number().int().min(3).max(60).optional(),
 });
 
 export async function GET(request: NextRequest) {
@@ -72,5 +84,6 @@ export async function PATCH(request: NextRequest) {
   });
 
   revalidatePath("/", "layout");
+  revalidatePath("/api/promo");
   return NextResponse.json({ ok: true, setting: updated });
 }

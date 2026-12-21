@@ -233,5 +233,17 @@ model SiteSetting {
   seoTitleDefault       String   @default("Vinlabs Teknologi Indonesia — Engineering Possibilities. Building What’s Next.")
   seoDescriptionDefault String   @default("Vinlabs Teknologi Indonesia (vinlabs.id) adalah perusahaan teknologi digital dan rekayasa perangkat lunak yang membantu organisasi mengubah tantangan bisnis kompleks menjadi solusi digital yang cerdas, aman, dan terukur.")
   ogImageUrl            String?
+  promoEnabled          Boolean  @default(true)
+  promoBadgeId          String   @default("PROMO & ESTIMASI GRATIS")
+  promoBadgeEn          String   @default("FREE ESTIMATION")
+  promoTitleId          String   @default("Hitung Estimasi Biaya & Timeline Proyek Anda")
+  promoTitleEn          String   @default("Estimate Your Project Cost & Timeline")
+  promoDescriptionId    String   @default("Gunakan kalkulator estimasi interaktif Vinslab untuk proyek Web, Mobile, atau Sistem Enterprise — gratis & lengkap dengan ringkasan PDF.")
+  promoDescriptionEn    String   @default("Use Vinslab's interactive estimator for Web, Mobile, or Enterprise systems — free, transparent, and exportable as a PDF brief.")
+  promoCtaLabelId       String   @default("Coba Estimator Gratis")
+  promoCtaLabelEn       String   @default("Try Free Estimator")
+  promoCtaUrl           String   @default("/estimator")
+  promoImageUrl         String?
+  promoDelaySeconds     Int      @default(7)
   updatedAt             DateTime @updatedAt
 }
