@@ -42,6 +42,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/icon", sizes: "96x96", type: "image/png" },
+      { url: "/brand/vinslab-app-icon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/icon",
+    apple: [{ url: "/apple-icon", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "id_ID",
@@ -81,14 +89,43 @@ export default function RootLayout({
 }>) {
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     name: SITE_CONFIG.companyName,
     alternateName: SITE_CONFIG.brandName,
     url: SITE_CONFIG.siteUrl,
-    logo: `${SITE_CONFIG.siteUrl}/brand/vinslab-app-icon.svg`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_CONFIG.siteUrl}/brand/gbp/01-vinslab-logo-square.png`,
+      width: 1080,
+      height: 1080,
+    },
+    image: `${SITE_CONFIG.siteUrl}/brand/gbp/02-vinslab-cover-banner.png`,
     email: SITE_CONFIG.contactEmail,
+    telephone: "+62-895-6380-40894",
+    founder: {
+      "@type": "Person",
+      name: "M. Kevin Pradita Ramadhan Hidayat",
+      url: "https://kevinpraditarh.vinslab.my.id",
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Jl. Raya Putat Gede Barat 2 No. 6A",
+      addressLocality: "Surabaya",
+      addressRegion: "Jawa Timur",
+      addressCountry: "ID",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -7.2871700600734375,
+      longitude: 112.69729953742764,
+    },
+    areaServed: "Indonesia",
+    sameAs: [
+      "https://github.com/Kevinpraditarh",
+      "https://kevinpraditarh.vinslab.my.id",
+    ],
     description:
-      "Premium digital technology and software engineering company helping businesses transform complex challenges into intelligent digital solutions.",
+      "Vinslab Teknologi Indonesia adalah perusahaan teknologi digital dan rekayasa perangkat lunak berbasis di Surabaya, Jawa Timur, yang membantu organisasi membangun sistem enterprise, aplikasi web & mobile, integrasi API, otomasi AI, dan infrastruktur cloud.",
   };
 
   const websiteJsonLd = {
