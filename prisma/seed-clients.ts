@@ -28,7 +28,7 @@ const CLIENTS = [
   {
     companyName: "Mulia Perkakas",
     logoUrl: "/images/clients/mulia-perkakas.png",
-    websiteUrl: null,
+    websiteUrl: "https://muliaperkakas.com/",
     displayOrder: 4,
     isVisible: true,
   },
