@@ -70,21 +70,21 @@ export function TrustCredibilitySection({
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-fg-muted">
               {locale === "id" ? "KLIEN & MITRA TERVERIFIKASI" : "VERIFIED CLIENTS & PARTNERS"}
             </p>
-            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {clients.map((client) => (
                 <div
                   key={client.id}
-                  className="flex h-20 items-center justify-center border border-border-subtle bg-bg-primary px-4 text-center"
+                  className="flex h-24 items-center justify-center border border-border-subtle bg-white px-5 py-3 text-center"
                 >
                   {client.logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={client.logoUrl}
                       alt={client.companyName}
-                      className="max-h-10 max-w-full object-contain"
+                      className="max-h-16 max-w-full object-contain"
                     />
                   ) : (
-                    <span className="font-editorial text-sm font-semibold text-fg-primary">
+                    <span className="font-editorial text-sm font-semibold text-[#101216]">
                       {client.companyName}
                     </span>
                   )}

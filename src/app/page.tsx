@@ -1,5 +1,6 @@
 import React from "react";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { ClientsShowcaseSection } from "@/components/sections/ClientsShowcaseSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { CapabilitiesSection } from "@/components/sections/CapabilitiesSection";
 import { VinslabDigitalUniverseSection } from "@/components/sections/VinslabDigitalUniverseSection";
@@ -56,6 +57,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceCatalogJsonLd) }}
       />
       <HeroSection />
+      <ClientsShowcaseSection clients={clients} />
       <AboutSection />
       <CapabilitiesSection services={services} />
       <VinslabDigitalUniverseSection />
